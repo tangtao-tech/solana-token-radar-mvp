@@ -39,6 +39,19 @@ html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); f
 .pill-sol { background: var(--sol-mint-soft); border: 1px solid rgba(20, 241, 149, 0.35); color: var(--sol-mint); }
 .pill-purple { background: var(--sol-purple-soft); border: 1px solid rgba(153, 69, 255, 0.4); color: #c4b5fd; }
 .pill-amber { background: var(--amber-soft); color: var(--amber); }
+.pill-cg { background: rgba(141, 198, 71, 0.16); border: 1px solid rgba(141, 198, 71, 0.45); color: #a3e635; }
+
+.market-bar { margin-top: 12px; background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid #a3e635; border-radius: 8px; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; }
+.market-items { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; color: var(--text-dim); }
+.market-items b { color: var(--text); }
+
+.view-tabs { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tab-group, .export-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab-btn { cursor: pointer; background: var(--bg-elev); color: var(--text-dim); border: 1px solid var(--border); border-radius: 7px; padding: 7px 14px; font-size: 12.5px; font-weight: 600; }
+.tab-btn.active { background: var(--sol-mint-soft); border-color: var(--sol-mint); color: var(--sol-mint); }
+
+.pools-header { margin-top: 12px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pools-header h2 { margin: 0; font-size: 15px; }
 
 .btn { cursor: pointer; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); transition: filter 0.15s, background 0.15s; }
 .btn-sol { background: linear-gradient(135deg, #9945ff, #14f195); color: #061018; border: none; }

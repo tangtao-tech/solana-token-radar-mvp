@@ -1,7 +1,7 @@
-// Live Solana Token Launch & Airdrop Radar pipeline (Node 22, zero dependencies).
-// Fetches https://api.llama.fi/protocols, filters to Solana-ecosystem protocols,
-// fits a 5-fold cross-validated log-linear valuation ensemble on tokened Solana peers,
-// computes 90% prediction intervals, 1Y launch odds, and Solana-native costed farm plans.
+// Live Solana Token Launch & Long-Tail Radar pipeline (Node 22, zero dependencies).
+// Combines CoinGecko Public API (Solana ecosystem markets + live SOL/USDC price),
+// GeckoTerminal Solana Trending Pools (operated by CoinGecko), and DefiLlama Solana TVL.
+// Optional local COINGECKO_API_KEY env var is supported without ever committing secrets.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -9,7 +9,14 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = resolve(HERE, '../public/data/solana-radar.json');
+
 const LLAMA_URL = 'https://api.llama.fi/protocols';
+const CG_MARKETS_URL =
+  'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=7d';
+const CG_PRICE_URL =
+  'https://api.coingecko.com/api/v3/simple/price?ids=solana,usd-coin&vs_currencies=usd&include_24hr_change=true';
+const GT_TRENDING_URL = 'https://api.geckoterminal.com/api/v2/networks/solana/trending_pools';
+
 const MIN_TVL_USD = 250_000;
 const DAY_MS = 86_400_000;
 
@@ -45,6 +52,29 @@ function quantile(sorted, q) {
 function median(vals) {
   if (vals.length === 0) return 0;
   return quantile([...vals].sort((a, b) => a - b), 0.5);
+}
+
+async function fetchJsonWithRetry(url, headers = {}, retries = 3) {
+  let lastErr = null;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: { 'user-agent': 'solana-token-radar-mvp/2.0', accept: 'application/json', ...headers },
+      });
+      if (res.status === 429 && attempt < retries) {
+        const waitMs = 1500 * attempt;
+        console.warn(`Rate limited on ${url} (HTTP 429), retrying in ${waitMs}ms...`);
+        await new Promise((r) => setTimeout(r, waitMs));
+        continue;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+      return await res.json();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < retries) await new Promise((r) => setTimeout(r, 1000 * attempt));
+    }
+  }
+  throw lastErr;
 }
 
 function solveLinearSystem(A, b) {
@@ -116,8 +146,8 @@ function evalMetrics(yTrue, yPred) {
   };
 }
 
-function buildSolanaFarmPlan(p, ageDays, impliedUsd, odds1y) {
-  const gasTx = 0.015; // Solana priority fee + base tx (~$0.015)
+function buildSolanaFarmPlan(p, ageDays, impliedUsd, odds1y, solPriceUsd) {
+  const gasTx = roundN(0.0001 * solPriceUsd, 4); // ~0.0001 SOL priority + base fee
   const solTvl = p.solana_tvl_usd > 0 ? p.solana_tvl_usd : p.tvl_usd;
   const capital = solTvl >= 500_000_000 ? 2500 : solTvl >= 100_000_000 ? 1000 : solTvl >= 15_000_000 ? 300 : 100;
   const holdDays = ageDays === null ? 45 : ageDays < 180 ? 60 : ageDays < 365 ? 45 : 30;
@@ -139,24 +169,24 @@ function buildSolanaFarmPlan(p, ageDays, impliedUsd, odds1y) {
   let weeklyAction = `Execute one weekly rebalance, swap, or claim transaction on ${p.name} to maintain epoch streaks.`;
   if (cat.includes('dex')) {
     coreAction = `Provide $${capital} concentrated liquidity in ${p.name}'s top SOL/USDC or stable pool on Solana.`;
-    weeklyAction = `Adjust LP range or harvest fees once weekly on ${p.name} (~$${gasTx} Solana gas) to qualify for volume points.`;
+    weeklyAction = `Adjust LP range or harvest fees once weekly on ${p.name} (~$${gasTx.toFixed(3)} Solana gas) to qualify for volume points.`;
   } else if (cat.includes('lend') || cat.includes('cdp')) {
     coreAction = `Supply $${capital} USDC or JitoSOL to ${p.name} on Solana and borrow 20-25% conservatively for dual-sided points.`;
-    weeklyAction = `Review LTV health factor weekly and compound borrow/supply rewards on ${p.name} (~$${gasTx} gas).`;
+    weeklyAction = `Review LTV health factor weekly and compound borrow/supply rewards on ${p.name} (~$${gasTx.toFixed(3)} gas).`;
   } else if (cat.includes('derivative') || cat.includes('perp') || cat.includes('basis')) {
     coreAction = `Deposit $${capital} USDC margin into ${p.name} on Solana and run a delta-neutral hedged perp position.`;
     weeklyAction = `Roll or rebalance your hedged margin position weekly on ${p.name} to accumulate consistent taker/maker volume.`;
   } else if (cat.includes('yield') || cat.includes('curator') || cat.includes('allocator')) {
     coreAction = `Allocate $${capital} USDC into ${p.name}'s highest-liquidity Solana strategy vault.`;
-    weeklyAction = `Verify underlying vault APY and rotate across top ${p.name} Solana vaults bi-weekly (~$${gasTx} gas).`;
+    weeklyAction = `Verify underlying vault APY and rotate across top ${p.name} Solana vaults bi-weekly (~$${gasTx.toFixed(3)} gas).`;
   }
 
   const steps = [
-    `Fund a dedicated Solana wallet (Phantom/Solflare) with $${capital} USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.`,
-    `${coreAction} Gas: ~$${gasTx}, Capital: $${capital}, Time: 8 min.`,
+    `Fund a dedicated Solana wallet (Phantom/Solflare) with $${capital} USDC + 0.05 SOL (~$${roundN(0.05 * solPriceUsd, 2)} at live CoinGecko SOL price). Gas: ~$${roundN(gasTx * 2, 3)}, Time: 5 min.`,
+    `${coreAction} Gas: ~$${gasTx.toFixed(3)}, Capital: $${capital}, Time: 8 min.`,
     `${weeklyAction} Total weekly gas (${weeks} tx): ~$${roundN(gasTx * weeks, 3)}, Time: ${weeks * 2} min.`,
     `Hold active Solana position for ${holdDays} days across multiple snapshots. Opp. cost (4.5% APR): $${oppCost.toFixed(2)}.`,
-    `Track official ${p.name} points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$${gasTx}, Total gas: $${gasTotal.toFixed(3)}.`,
+    `Track official ${p.name} points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$${gasTx.toFixed(3)}, Total gas: $${gasTotal.toFixed(3)}.`,
   ];
 
   return {
@@ -178,15 +208,77 @@ function buildSolanaFarmPlan(p, ageDays, impliedUsd, odds1y) {
 }
 
 async function main() {
-  console.log(`Fetching live Solana protocols from ${LLAMA_URL} ...`);
-  const res = await fetch(LLAMA_URL, { headers: { 'user-agent': 'solana-token-radar-mvp/1.0' } });
-  if (!res.ok) throw new Error(`DefiLlama HTTP ${res.status}`);
-  const raw = await res.json();
+  const cgHeaders = process.env.COINGECKO_API_KEY
+    ? { 'x-cg-demo-api-key': process.env.COINGECKO_API_KEY }
+    : {};
+
+  console.log('1/4 Fetching CoinGecko live SOL & USDC prices...');
+  let solPriceUsd = 180;
+  let solChange24h = 0;
+  let usdcPriceUsd = 1.0;
+  try {
+    const prices = await fetchJsonWithRetry(CG_PRICE_URL, cgHeaders);
+    if (typeof prices?.solana?.usd === 'number') solPriceUsd = roundN(prices.solana.usd, 2);
+    if (typeof prices?.solana?.usd_24h_change === 'number') solChange24h = roundN(prices.solana.usd_24h_change, 2);
+    if (typeof prices?.['usd-coin']?.usd === 'number') usdcPriceUsd = roundN(prices['usd-coin'].usd, 4);
+  } catch (err) {
+    console.warn(`CoinGecko simple/price fallback used: ${err.message}`);
+  }
+
+  console.log('2/4 Fetching CoinGecko Solana-ecosystem markets (FDV, Mcap, Volume, 7d Δ)...');
+  let cgMarkets = [];
+  try {
+    const rawCg = await fetchJsonWithRetry(CG_MARKETS_URL, cgHeaders);
+    if (Array.isArray(rawCg)) cgMarkets = rawCg;
+  } catch (err) {
+    console.warn(`CoinGecko coins/markets fallback: ${err.message}`);
+  }
+
+  const cgById = new Map();
+  const cgBySymbol = new Map();
+  for (const c of cgMarkets) {
+    if (c?.id) cgById.set(String(c.id).toLowerCase(), c);
+    if (c?.symbol) {
+      const sym = String(c.symbol).toLowerCase();
+      if (!cgBySymbol.has(sym)) cgBySymbol.set(sym, c);
+    }
+  }
+
+  console.log('3/4 Fetching GeckoTerminal Solana Long-Tail Trending Pools (CoinGecko Onchain API)...');
+  let trendingPools = [];
+  try {
+    const gt = await fetchJsonWithRetry(GT_TRENDING_URL);
+    const items = Array.isArray(gt?.data) ? gt.data : [];
+    trendingPools = items.slice(0, 20).map((item, idx) => {
+      const a = item.attributes || {};
+      const dexId = item.relationships?.dex?.data?.id || 'solana-dex';
+      return {
+        rank: idx + 1,
+        id: item.id || `pool-${idx}`,
+        name: a.name || 'Solana Pool',
+        address: a.address || '',
+        dex: dexId,
+        base_price_usd: a.base_token_price_usd ? Number(a.base_token_price_usd) : null,
+        reserve_usd: a.reserve_in_usd ? Math.round(Number(a.reserve_in_usd)) : 0,
+        volume_24h_usd: a.volume_usd?.h24 ? Math.round(Number(a.volume_usd.h24)) : 0,
+        price_change_24h_pct: a.price_change_percentage?.h24 != null ? roundN(Number(a.price_change_percentage.h24), 2) : null,
+        tx_24h: (a.transactions?.h24?.buys ?? 0) + (a.transactions?.h24?.sells ?? 0),
+        pool_created_at: a.pool_created_at ? String(a.pool_created_at).slice(0, 10) : null,
+      };
+    });
+  } catch (err) {
+    console.warn(`GeckoTerminal trending_pools fallback: ${err.message}`);
+  }
+
+  console.log('4/4 Fetching DefiLlama Solana protocols & merging with CoinGecko FDV/Mcap...');
+  const rawLlama = await fetchJsonWithRetry(LLAMA_URL);
   const nowMs = Date.now();
   const asOf = new Date(nowMs).toISOString().slice(0, 10);
 
   const solanaAll = [];
-  for (const item of raw) {
+  let cgMatchedCount = 0;
+
+  for (const item of rawLlama) {
     const chains = Array.isArray(item.chains) ? item.chains : [];
     const chainTvls = item.chainTvls && typeof item.chainTvls === 'object' ? item.chainTvls : {};
     const hasSolana = chains.includes('Solana') || typeof chainTvls.Solana === 'number';
@@ -194,9 +286,22 @@ async function main() {
     const tvl = typeof item.tvl === 'number' && Number.isFinite(item.tvl) ? Math.floor(item.tvl) : 0;
     const solTvl = typeof chainTvls.Solana === 'number' && Number.isFinite(chainTvls.Solana) ? Math.floor(chainTvls.Solana) : 0;
     if (Math.max(tvl, solTvl) < MIN_TVL_USD) continue;
+
     const sym = typeof item.symbol === 'string' && item.symbol.trim() !== '' && item.symbol.trim() !== '-' ? item.symbol.trim() : null;
     const gecko = typeof item.gecko_id === 'string' && item.gecko_id.trim() !== '' ? item.gecko_id.trim() : null;
-    const mcap = typeof item.mcap === 'number' && Number.isFinite(item.mcap) && item.mcap > 0 ? Math.floor(item.mcap) : null;
+    const cg = (gecko && cgById.get(gecko.toLowerCase())) || (sym && cgBySymbol.get(sym.toLowerCase())) || null;
+    if (cg) cgMatchedCount += 1;
+
+    const llamaMcap = typeof item.mcap === 'number' && Number.isFinite(item.mcap) && item.mcap > 0 ? Math.floor(item.mcap) : null;
+    const cgMcap = typeof cg?.market_cap === 'number' && cg.market_cap > 0 ? Math.floor(cg.market_cap) : null;
+    const cgFdv = typeof cg?.fully_diluted_valuation === 'number' && cg.fully_diluted_valuation > 0 ? Math.floor(cg.fully_diluted_valuation) : null;
+    const mcap = cgMcap ?? llamaMcap;
+    const fdv = cgFdv ?? mcap;
+    const vol24h = typeof cg?.total_volume === 'number' && cg.total_volume > 0 ? Math.floor(cg.total_volume) : null;
+    const cgPrice7d = typeof cg?.price_change_percentage_7d_in_currency === 'number' ? roundN(cg.price_change_percentage_7d_in_currency, 2) : null;
+    const athChangePct = typeof cg?.ath_change_percentage === 'number' ? roundN(cg.ath_change_percentage, 1) : null;
+    const floatRatio = mcap && fdv && fdv > 0 ? roundN(clamp(mcap / fdv, 0, 1), 3) : null;
+
     const listedAtSec = typeof item.listedAt === 'number' && Number.isFinite(item.listedAt) ? item.listedAt : null;
     const listedAt = listedAtSec ? new Date(listedAtSec * 1000).toISOString().slice(0, 10) : null;
     const ageDays = listedAtSec ? Math.max(0, Math.floor((nowMs - listedAtSec * 1000) / DAY_MS)) : null;
@@ -213,6 +318,12 @@ async function main() {
       solana_tvl_usd: solTvl > 0 ? solTvl : tvl,
       change_7d: change7d,
       mcap_usd: mcap,
+      fdv_usd: fdv,
+      volume_24h_usd: vol24h,
+      cg_price_7d_pct: cgPrice7d,
+      ath_change_pct: athChangePct,
+      float_ratio: floatRatio,
+      cg_enriched: Boolean(cg),
       listed_at: listedAt,
       age_days: ageDays,
       gecko_id: gecko,
@@ -224,7 +335,7 @@ async function main() {
 
   const isPreToken = (p) => p.mcap_usd === null && p.gecko_id === null && p.symbol === null;
   const tokenedPeers = solanaAll
-    .filter((p) => !isPreToken(p) && p.mcap_usd !== null && p.mcap_usd > 0 && p.tvl_usd > 0 && p.category !== 'CEX')
+    .filter((p) => !isPreToken(p) && p.fdv_usd !== null && p.fdv_usd > 0 && p.tvl_usd > 0 && p.category !== 'CEX')
     .sort((a, b) => a.slug.localeCompare(b.slug));
 
   const preEligible = solanaAll.filter((p) => {
@@ -235,11 +346,18 @@ async function main() {
     return true;
   });
 
-  // Fit Model A & Model B via 5-fold CV on Solana-ecosystem tokened peers
+  // Fit Model A & Model B against CoinGecko-calibrated FDV via 5-fold out-of-sample CV
   const knownAges = tokenedPeers.map((p) => p.age_days).filter((a) => a !== null);
   const medAge = Math.max(1, Math.round(median(knownAges)));
   const knownGrowth = tokenedPeers.map((p) => p.change_7d).filter((g) => g !== null);
   const medGrowth = roundN(median(knownGrowth), 2);
+
+  const fdvTvlRatios = tokenedPeers.map((p) => p.fdv_usd / Math.max(p.tvl_usd, 1));
+  const mcapTvlRatios = tokenedPeers.filter((p) => p.mcap_usd > 0).map((p) => p.mcap_usd / Math.max(p.tvl_usd, 1));
+  const floatRatios = tokenedPeers.map((p) => p.float_ratio).filter((r) => r !== null);
+  const medianFdvTvl = roundN(median(fdvTvlRatios), 2);
+  const medianMcapTvl = roundN(median(mcapTvlRatios), 2);
+  const medianFloatRatio = roundN(median(floatRatios), 2);
 
   const catCounts = new Map();
   for (const p of tokenedPeers) {
@@ -248,7 +366,7 @@ async function main() {
   const activeCats = [...catCounts.entries()].filter(([, c]) => c >= 3).map(([k]) => k).sort();
   const catIdx = new Map(activeCats.map((c, i) => [c, i]));
 
-  const y = tokenedPeers.map((p) => Math.log10(p.mcap_usd));
+  const y = tokenedPeers.map((p) => Math.log10(p.fdv_usd));
   const Xa = tokenedPeers.map((p) => [1, Math.log10(Math.max(p.tvl_usd, 1))]);
   const ridgeLambda = 12.0;
   const buildXb = (p) => {
@@ -346,10 +464,14 @@ async function main() {
         symbol: q.symbol,
         tvl_usd: q.tvl_usd,
         mcap_usd: q.mcap_usd,
-        mcap_tvl_ratio: roundN(q.mcap_usd / Math.max(q.tvl_usd, 1), 3),
+        fdv_usd: q.fdv_usd,
+        volume_24h_usd: q.volume_24h_usd,
+        cg_price_7d_pct: q.cg_price_7d_pct,
+        fdv_tvl_ratio: roundN(q.fdv_usd / Math.max(q.tvl_usd, 1), 3),
+        mcap_tvl_ratio: roundN((q.mcap_usd ?? q.fdv_usd) / Math.max(q.tvl_usd, 1), 3),
       }));
 
-    const { ev, steps } = buildSolanaFarmPlan(p, p.age_days, pointUsd, odds1y);
+    const { ev, steps } = buildSolanaFarmPlan(p, p.age_days, pointUsd, odds1y, solPriceUsd);
     return {
       slug: p.slug,
       name: p.name,
@@ -379,7 +501,7 @@ async function main() {
   rows.forEach((r, i) => { r.rank = i + 1; });
 
   const live = [...tokenedPeers]
-    .sort((a, b) => b.mcap_usd - a.mcap_usd)
+    .sort((a, b) => (b.fdv_usd ?? 0) - (a.fdv_usd ?? 0))
     .slice(0, 25)
     .map((p) => ({
       slug: p.slug,
@@ -390,16 +512,36 @@ async function main() {
       tvl_usd: p.tvl_usd,
       solana_tvl_usd: p.solana_tvl_usd,
       mcap_usd: p.mcap_usd,
-      change_7d: p.change_7d,
+      fdv_usd: p.fdv_usd,
+      volume_24h_usd: p.volume_24h_usd,
+      cg_price_7d_pct: p.cg_price_7d_pct,
+      float_ratio: p.float_ratio,
       age_days: p.age_days,
     }));
 
   const payload = {
     as_of: asOf,
     fetched_at: new Date(nowMs).toISOString(),
-    source: LLAMA_URL,
+    attribution: 'Data by Coingecko API',
+    sources: {
+      coingecko_markets: CG_MARKETS_URL,
+      coingecko_price: CG_PRICE_URL,
+      geckoterminal_trending: GT_TRENDING_URL,
+      defillama_protocols: LLAMA_URL,
+    },
+    market: {
+      sol_price_usd: solPriceUsd,
+      sol_change_24h_pct: solChange24h,
+      usdc_price_usd: usdcPriceUsd,
+      cg_solana_coins_fetched: cgMarkets.length,
+      cg_peers_matched: cgMatchedCount,
+      median_fdv_tvl: medianFdvTvl,
+      median_mcap_tvl: medianMcapTvl,
+      median_float_ratio: medianFloatRatio,
+    },
     meta: {
-      model_version: 'sol-radar-cv2',
+      model_version: 'sol-cg-cv2',
+      target_metric: 'CoinGecko FDV (USD)',
       n_solana_total: solanaAll.length,
       n_tokened_fit: tokenedPeers.length,
       n_pre_token_ranked: rows.length,
@@ -430,12 +572,16 @@ async function main() {
     },
     rows,
     live,
+    trending_pools: trendingPools,
   };
 
   mkdirSync(dirname(OUT_FILE), { recursive: true });
   writeFileSync(OUT_FILE, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
   console.log(
-    `Wrote ${OUT_FILE}: ${rows.length} pre-token Solana protocols (${payload.meta.n_solana_native} Solana-native, ${payload.meta.n_positive_ev} +Net EV) fitted on ${tokenedPeers.length} tokened Solana peers (CV R2=${payload.meta.ensemble.r2}, MedAPE=${payload.meta.ensemble.medape_pct}%).`,
+    `Wrote ${OUT_FILE}: SOL=$${solPriceUsd} (${solChange24h >= 0 ? '+' : ''}${solChange24h}%), ` +
+      `${rows.length} pre-token Solana protocols, ${tokenedPeers.length} fitted peers (${cgMatchedCount} CoinGecko-matched), ` +
+      `median FDV/TVL=${medianFdvTvl}x, CV R2=${payload.meta.ensemble.r2}, MedAPE=${payload.meta.ensemble.medape_pct}%, ` +
+      `${trendingPools.length} GeckoTerminal trending pools.`,
   );
 }
 

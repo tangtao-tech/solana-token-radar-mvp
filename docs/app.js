@@ -10,6 +10,7 @@ const WATCHLIST_KEY = 'sol_radar_watchlist_v1';
 
 let DATA = null;
 const state = {
+  activeTab: 'radar',
   search: '',
   category: '',
   capital: '',
@@ -74,9 +75,26 @@ function fitsWallet(row) {
   return row.ev.capital_usd <= Math.max(state.wallet.deployableUsd, 100);
 }
 
+function renderMarketBar() {
+  const mk = DATA.market || {};
+  const chgCls = (mk.sol_change_24h_pct ?? 0) >= 0 ? 'pos' : 'neg';
+  $('cgMarketBar').innerHTML = `
+    <div class="market-items">
+      <span>SOL: <b>$${(mk.sol_price_usd ?? 0).toFixed(2)}</b> <span class="${chgCls}">(${fmtPct(mk.sol_change_24h_pct)})</span></span>
+      <span>Median FDV/TVL: <b>${mk.median_fdv_tvl ?? '--'}x</b></span>
+      <span>Median Mcap/FDV Float: <b>${mk.median_float_ratio != null ? `${(mk.median_float_ratio * 100).toFixed(0)}%` : '--'}</b></span>
+      <span>CoinGecko Peers Matched: <b>${mk.cg_peers_matched ?? 0}</b></span>
+      <span>Updated: <b>${esc(DATA.as_of)}</b></span>
+    </div>
+    <span class="pill pill-cg">Data by Coingecko API</span>
+  `;
+}
+
 function renderHeaderAndKpis() {
   const m = DATA.meta;
   $('asOfBadge').textContent = `Snapshot: ${DATA.as_of}`;
+  $('radarTabCount').textContent = String(DATA.rows.length);
+  $('poolsTabCount').textContent = String((DATA.trending_pools || []).length);
   const top = DATA.rows[0];
   const matchedCount = state.wallet ? DATA.rows.filter(fitsWallet).length : null;
 
@@ -84,12 +102,12 @@ function renderHeaderAndKpis() {
     <div class="kpi-card">
       <div class="kpi-label">Pre-Token Solana Radar</div>
       <div class="kpi-val">${m.n_pre_token_ranked} <span style="font-size:13px;color:var(--text-dim)">(${m.n_solana_native} native)</span></div>
-      <div class="kpi-sub">Fitted on ${m.n_tokened_fit} tokened Solana peers</div>
+      <div class="kpi-sub">Calibrated on ${m.n_tokened_fit} tokened Solana peers</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Positive Net EV Farms</div>
       <div class="kpi-val pos">${m.n_positive_ev} <span style="font-size:13px;color:var(--text-dim)">/ ${m.n_pre_token_ranked}</span></div>
-      <div class="kpi-sub">Solana gas ~$0.015/tx + 4.5% APR opp. cost</div>
+      <div class="kpi-sub">Live CoinGecko SOL gas + 4.5% APR opp. cost</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Rank #1 Implied FDV</div>
@@ -108,12 +126,12 @@ function renderHeaderAndKpis() {
   const ens = m.ensemble;
   $('fitBar').innerHTML = `
     <div class="fit-eq">
-      <b>Solana Ensemble (${m.model_version}):</b>
+      <b>CoinGecko FDV Ensemble (${m.model_version}):</b>
       ${ens.weight_a.toFixed(2)}·(${ma.beta0}+${ma.beta1_log_tvl}·logTVL) +
       ${ens.weight_b.toFixed(2)}·(${mb.beta0}+${mb.beta1_log_tvl}·logTVL${mb.beta2_growth_7d >= 0 ? '+' : ''}${mb.beta2_growth_7d}·g7d${mb.beta3_log_age >= 0 ? '+' : ''}${mb.beta3_log_age}·logAge+FE)
     </div>
     <div class="fit-stats">
-      <span>Solana Peers: <b>${m.n_tokened_fit}</b></span>
+      <span>Peers: <b>${m.n_tokened_fit}</b></span>
       <span>5-Fold CV R²: <b>${ens.r2}</b></span>
       <span>CV MedAPE: <b>${ens.medape_pct}%</b></span>
       <span>90% CI Resid: <b>[${ens.resid_q05_log10}, +${ens.resid_q95_log10}]</b></span>
@@ -127,7 +145,7 @@ function renderWalletBar() {
     $('walletDot').classList.remove('live');
     $('disconnectWalletBtn').classList.add('hidden');
     $('walletSummary').innerHTML =
-      '<strong>Read-Only Solana Wallet Matcher:</strong> Connect Phantom/Solflare or inspect any Solana address to auto-match pre-token protocols to your live SOL + USDC capital tier (zero transaction signing).';
+      '<strong>Read-Only Solana Wallet Matcher:</strong> Connect Phantom/Solflare or inspect any Solana address to auto-match pre-token protocols using live CoinGecko SOL price + Mainnet RPC balances.';
     return;
   }
   $('walletDot').classList.add('live');
@@ -137,7 +155,7 @@ function renderWalletBar() {
       `<strong>${esc(shortAddr(w.pubkey))}</strong> · <span class="pill pill-amber">RPC Rate-Limited Fallback</span> · Matching default tier ≤ <strong>${fmtUsd(w.deployableUsd)}</strong> (${esc(w.rpcNote)})`;
   } else {
     $('walletSummary').innerHTML =
-      `<strong>${esc(shortAddr(w.pubkey))}</strong> · <b>${w.solBalance.toFixed(3)} SOL</b> · <b>$${w.usdcBalance.toFixed(2)} USDC</b> · <b>${w.nonZeroSplCount}</b> active SPL tokens (${w.splAccountCount} accounts) · Auto-matching ≤ <strong>${fmtUsd(w.deployableUsd)}</strong>`;
+      `<strong>${esc(shortAddr(w.pubkey))}</strong> · <b>${w.solBalance.toFixed(3)} SOL</b> (@ $${w.solPriceUsd.toFixed(2)}) · <b>$${w.usdcBalance.toFixed(2)} USDC</b> · <b>${w.nonZeroSplCount}</b> active SPL tokens · Auto-matching ≤ <strong>${fmtUsd(w.deployableUsd)}</strong>`;
   }
 }
 
@@ -223,6 +241,31 @@ function renderTable() {
   }).join('');
 }
 
+function renderPools() {
+  const pools = DATA.trending_pools || [];
+  const body = $('poolsBody');
+  if (pools.length === 0) {
+    body.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-dim)">No trending pools loaded. Run npm run fetch to refresh.</td></tr>';
+    return;
+  }
+  body.innerHTML = pools.map((p) => {
+    const chgCls = p.price_change_24h_pct == null ? '' : p.price_change_24h_pct >= 0 ? 'pos' : 'neg';
+    return `<tr>
+      <td class="num">#${p.rank}</td>
+      <td>
+        <div class="proto-name">${esc(p.name)}</div>
+        <div class="proto-slug">${esc(shortAddr(p.address))}</div>
+      </td>
+      <td><span class="tag tag-sol">${esc(p.dex)}</span></td>
+      <td class="num"><b>${fmtUsd(p.volume_24h_usd)}</b></td>
+      <td class="num">${fmtUsd(p.reserve_usd)}</td>
+      <td class="num ${chgCls}">${fmtPct(p.price_change_24h_pct)}</td>
+      <td class="num">${(p.tx_24h || 0).toLocaleString()}</td>
+      <td class="num">${esc(p.pool_created_at || '--')}</td>
+    </tr>`;
+  }).join('');
+}
+
 function openDetail(slug) {
   const r = DATA.rows.find((x) => x.slug === slug);
   if (!r) return;
@@ -230,6 +273,7 @@ function openDetail(slug) {
   const explorerUrl = r.url || `https://defillama.com/protocol/${r.slug}`;
 
   $('detailBadges').innerHTML = [
+    '<span class="pill pill-cg">Data by Coingecko API</span>',
     `<span class="pill pill-sol">Rank #${r.rank}</span>`,
     r.solana_native ? '<span class="pill pill-purple">Solana Native</span>' : `<span class="pill pill-muted">${r.chains.length} Chains</span>`,
     fitsWallet(r) ? '<span class="pill pill-sol">Matches Wallet Tier</span>' : '',
@@ -239,14 +283,19 @@ function openDetail(slug) {
   $('detailSub').textContent = `${r.slug} · ${r.category || 'DeFi'} · Solana TVL ${fmtUsd(r.solana_tvl_usd)}`;
 
   const evCls = r.ev.net_ev_usd >= 0 ? 'pos' : 'neg';
-  const peersHtml = r.comparables.map((c) => `
-    <tr>
-      <td>${esc(c.name)} <span class="muted">(${esc(c.symbol || '--')})</span></td>
-      <td class="num">${fmtUsd(c.tvl_usd)}</td>
-      <td class="num">${fmtUsd(c.mcap_usd)}</td>
-      <td class="num">${c.mcap_tvl_ratio.toFixed(2)}x</td>
-    </tr>
-  `).join('');
+  const peersHtml = r.comparables.map((c) => {
+    const p7d = c.cg_price_7d_pct == null ? '--' : fmtPct(c.cg_price_7d_pct);
+    const p7dCls = c.cg_price_7d_pct == null ? '' : c.cg_price_7d_pct >= 0 ? 'pos' : 'neg';
+    return `
+      <tr>
+        <td>${esc(c.name)} <span class="muted">(${esc(c.symbol || '--')})</span></td>
+        <td class="num">${fmtUsd(c.fdv_usd ?? c.mcap_usd)}</td>
+        <td class="num">${fmtUsd(c.volume_24h_usd)}</td>
+        <td class="num">${(c.fdv_tvl_ratio ?? c.mcap_tvl_ratio).toFixed(2)}x</td>
+        <td class="num ${p7dCls}">${p7d}</td>
+      </tr>
+    `;
+  }).join('');
 
   $('detailBody').innerHTML = `
     <div class="drawer-actions">
@@ -256,7 +305,7 @@ function openDetail(slug) {
     </div>
 
     <div class="panel">
-      <h3>Out-of-Sample Valuation Breakdown</h3>
+      <h3>CoinGecko FDV Valuation Breakdown</h3>
       <div class="stat-grid">
         <div class="stat-box"><div class="lbl">Ensemble Implied FDV</div><div class="val">${fmtUsd(r.implied_value_usd)}</div></div>
         <div class="stat-box"><div class="lbl">90% Prediction Interval</div><div class="val" style="font-size:12px">${fmtUsd(r.implied_low_usd)} – ${fmtUsd(r.implied_high_usd)}</div></div>
@@ -273,7 +322,7 @@ function openDetail(slug) {
         <div class="stat-box"><div class="lbl">Capital Tier</div><div class="val">${fmtUsd(r.ev.capital_usd)}</div></div>
         <div class="stat-box"><div class="lbl">Hold / Active Time</div><div class="val">${r.ev.hold_days}d · ${r.ev.active_mins}m</div></div>
         <div class="stat-box"><div class="lbl">Gross EV (8% Pool)</div><div class="val">${fmtUsd(r.ev.gross_ev_usd)}</div></div>
-        <div class="stat-box"><div class="lbl">Solana Gas (~$0.015/tx)</div><div class="val">-$${r.ev.gas_total_usd.toFixed(3)}</div></div>
+        <div class="stat-box"><div class="lbl">Solana Gas (~$${r.ev.gas_tx_usd.toFixed(3)}/tx)</div><div class="val">-$${r.ev.gas_total_usd.toFixed(3)}</div></div>
         <div class="stat-box"><div class="lbl">Opp. Cost (4.5% APR)</div><div class="val">-${fmtUsd(r.ev.opp_cost_usd)}</div></div>
         <div class="stat-box"><div class="lbl">Net Expected Value</div><div class="val ${evCls}">${fmtUsd(r.ev.net_ev_usd)}</div></div>
       </div>
@@ -285,9 +334,9 @@ function openDetail(slug) {
     </div>
 
     <div class="panel">
-      <h3>Top-3 Nearest Tokened Solana Comparables</h3>
+      <h3>Top-3 Nearest Tokened Solana Comparables (Data by Coingecko API)</h3>
       <table class="mini-table">
-        <thead><tr><th>Peer</th><th class="num">TVL</th><th class="num">Market Cap</th><th class="num">MCap/TVL</th></tr></thead>
+        <thead><tr><th>Peer</th><th class="num">FDV</th><th class="num">24h Vol</th><th class="num">FDV/TVL</th><th class="num">7d Δ</th></tr></thead>
         <tbody>${peersHtml}</tbody>
       </table>
     </div>
@@ -307,29 +356,30 @@ function openMethod() {
   const liveRows = (DATA.live || []).slice(0, 12).map((l) => `
     <tr>
       <td><b>${esc(l.name)}</b> <span class="muted">${esc(l.symbol || '')}</span></td>
-      <td>${esc(l.category || '--')}</td>
       <td class="num">${fmtUsd(l.solana_tvl_usd)}</td>
-      <td class="num">${fmtUsd(l.mcap_usd)}</td>
-      <td class="num">${(l.mcap_usd / Math.max(l.tvl_usd, 1)).toFixed(2)}x</td>
+      <td class="num">${fmtUsd(l.fdv_usd ?? l.mcap_usd)}</td>
+      <td class="num">${fmtUsd(l.volume_24h_usd)}</td>
+      <td class="num">${((l.fdv_usd ?? l.mcap_usd) / Math.max(l.tvl_usd, 1)).toFixed(2)}x</td>
+      <td class="num">${l.cg_price_7d_pct == null ? '--' : fmtPct(l.cg_price_7d_pct)}</td>
     </tr>
   `).join('');
 
   $('methodBody').innerHTML = `
     <div class="panel">
-      <h3>5-Fold Out-of-Sample Cross-Validation (${m.n_tokened_fit} Solana Peers)</h3>
+      <h3>5-Fold Out-of-Sample Cross-Validation (${m.n_tokened_fit} Solana Peers · Data by Coingecko API)</h3>
       <table class="mini-table">
         <thead><tr><th>Model</th><th class="num">Weight</th><th class="num">CV R²</th><th class="num">CV RMSE</th><th class="num">CV MedAPE</th></tr></thead>
         <tbody>
-          <tr><td>Model A: log10(MCap) ~ β0 + β1·log10(TVL)</td><td class="num">${m.ensemble.weight_a.toFixed(2)}</td><td class="num">${m.model_a.r2}</td><td class="num">${m.model_a.rmse}</td><td class="num">${m.model_a.medape_pct}%</td></tr>
+          <tr><td>Model A: log10(FDV) ~ β0 + β1·log10(TVL)</td><td class="num">${m.ensemble.weight_a.toFixed(2)}</td><td class="num">${m.model_a.r2}</td><td class="num">${m.model_a.rmse}</td><td class="num">${m.model_a.medape_pct}%</td></tr>
           <tr><td>Model B: Multi-Factor + Ridge Category FE (λ=${m.model_b.ridge_lambda})</td><td class="num">${m.ensemble.weight_b.toFixed(2)}</td><td class="num">${m.model_b.r2}</td><td class="num">${m.model_b.rmse}</td><td class="num">${m.model_b.medape_pct}%</td></tr>
           <tr><td><b>Ensemble Blend</b></td><td class="num"><b>1.00</b></td><td class="num"><b>${m.ensemble.r2}</b></td><td class="num"><b>${m.ensemble.rmse}</b></td><td class="num"><b>${m.ensemble.medape_pct}%</b></td></tr>
         </tbody>
       </table>
     </div>
     <div class="panel">
-      <h3>Top Tokened Solana Benchmarks (Calibration Set)</h3>
+      <h3>Top Tokened Solana Benchmarks (Data by Coingecko API)</h3>
       <table class="mini-table">
-        <thead><tr><th>Protocol</th><th>Category</th><th class="num">Solana TVL</th><th class="num">Market Cap</th><th class="num">MCap/TVL</th></tr></thead>
+        <thead><tr><th>Protocol</th><th class="num">Solana TVL</th><th class="num">CoinGecko FDV</th><th class="num">24h Vol</th><th class="num">FDV/TVL</th><th class="num">7d Δ</th></tr></thead>
         <tbody>${liveRows}</tbody>
       </table>
     </div>
@@ -344,6 +394,46 @@ function closeDrawers() {
   $('methodDrawer').classList.add('hidden');
 }
 
+function switchTab(tab) {
+  state.activeTab = tab;
+  $('tabRadarBtn').classList.toggle('active', tab === 'radar');
+  $('tabPoolsBtn').classList.toggle('active', tab === 'pools');
+  $('radarView').classList.toggle('hidden', tab !== 'radar');
+  $('poolsPanel').classList.toggle('hidden', tab !== 'pools');
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  showToast(`Exported ${filename}`);
+}
+
+function exportActive(format) {
+  if (state.activeTab === 'pools') {
+    const pools = DATA.trending_pools || [];
+    if (format === 'json') {
+      downloadFile('solana-longtail-pools.json', JSON.stringify({ attribution: 'Data by Coingecko API', as_of: DATA.as_of, pools }, null, 2), 'application/json');
+      return;
+    }
+    const header = 'rank,name,dex,address,volume_24h_usd,reserve_usd,price_change_24h_pct,tx_24h,created\n';
+    const lines = pools.map((p) => [p.rank, `"${p.name}"`, p.dex, p.address, p.volume_24h_usd, p.reserve_usd, p.price_change_24h_pct ?? '', p.tx_24h, p.pool_created_at ?? ''].join(','));
+    downloadFile('solana-longtail-pools.csv', header + lines.join('\n'), 'text/csv');
+    return;
+  }
+  const rows = filteredRows();
+  if (format === 'json') {
+    downloadFile('solana-token-radar.json', JSON.stringify({ attribution: 'Data by Coingecko API', as_of: DATA.as_of, rows }, null, 2), 'application/json');
+    return;
+  }
+  const header = 'rank,slug,name,category,solana_tvl_usd,implied_fdv_usd,ci_low_usd,ci_high_usd,launch_odds_1y,net_ev_usd,capital_usd\n';
+  const lines = rows.map((r) => [r.rank, r.slug, `"${r.name}"`, `"${r.category || ''}"`, r.solana_tvl_usd, r.implied_value_usd, r.implied_low_usd, r.implied_high_usd, r.launch_odds_1y, r.ev.net_ev_usd, r.ev.capital_usd].join(','));
+  downloadFile('solana-token-radar.csv', header + lines.join('\n'), 'text/csv');
+}
+
 function toggleSaved(slug) {
   if (state.saved.has(slug)) state.saved.delete(slug);
   else state.saved.add(slug);
@@ -353,7 +443,7 @@ function toggleSaved(slug) {
 
 async function handleWalletInspect(pubkey) {
   $('walletSummary').textContent = `Querying Solana Mainnet RPC for ${shortAddr(pubkey)} ...`;
-  const snap = await fetchWalletSnapshot(pubkey);
+  const snap = await fetchWalletSnapshot(pubkey, DATA?.market?.sol_price_usd);
   state.wallet = snap;
   renderWalletBar();
   renderHeaderAndKpis();
@@ -361,6 +451,11 @@ async function handleWalletInspect(pubkey) {
 }
 
 function bindEvents() {
+  $('tabRadarBtn').addEventListener('click', () => switchTab('radar'));
+  $('tabPoolsBtn').addEventListener('click', () => switchTab('pools'));
+  $('exportCsvBtn').addEventListener('click', () => exportActive('csv'));
+  $('exportJsonBtn').addEventListener('click', () => exportActive('json'));
+
   $('connectWalletBtn').addEventListener('click', async () => {
     try {
       const { pubkey } = await connectBrowserWallet();
@@ -457,10 +552,12 @@ async function boot() {
     $('catSelect').appendChild(o);
   });
   persistSaved();
+  renderMarketBar();
   renderWalletBar();
   renderHeaderAndKpis();
   bindEvents();
   renderTable();
+  renderPools();
 }
 
 boot().catch((err) => {

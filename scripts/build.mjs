@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = resolve(HERE, '../public');
 const DIST_DIR = resolve(HERE, '../dist');
+const DOCS_DIR = resolve(HERE, '../docs');
 const DATA_FILE = resolve(PUBLIC_DIR, 'data/solana-radar.json');
 
 if (!existsSync(DATA_FILE)) {
@@ -18,8 +19,12 @@ if (!Array.isArray(data.rows) || data.rows.length === 0) {
   process.exit(1);
 }
 
-rmSync(DIST_DIR, { recursive: true, force: true });
-mkdirSync(DIST_DIR, { recursive: true });
-cpSync(PUBLIC_DIR, DIST_DIR, { recursive: true });
+for (const outDir of [DIST_DIR, DOCS_DIR]) {
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(outDir, { recursive: true });
+  cpSync(PUBLIC_DIR, outDir, { recursive: true });
+}
 
-console.log(`Built dist/ successfully (${data.rows.length} Solana pre-token protocols, snapshot ${data.as_of}).`);
+console.log(
+  `Built dist/ and docs/ successfully (${data.rows.length} Solana pre-token protocols, ${data.trending_pools?.length ?? 0} trending pools, snapshot ${data.as_of}).`,
+);

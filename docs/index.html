@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solana Token Radar — Live Pre-Token Valuation &amp; Net EV Terminal</title>
+<title>Solana Token Radar — CoinGecko FDV &amp; Long-Tail Pool Pulse</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,11 +16,12 @@
         <line x1="12" y1="12" x2="18.5" y2="5.5"/>
       </svg>
       <div>
-        <h1>Solana Token Radar <span class="badge-sol">SOLANA MVP</span></h1>
-        <p class="subtitle">Live DefiLlama Solana protocols · 5-fold CV valuation · Read-only Solana wallet capital-tier matching</p>
+        <h1>Solana Token Radar <span class="badge-sol">SOLANA LONG TAIL</span></h1>
+        <p class="subtitle">CoinGecko FDV calibration · GeckoTerminal trending Solana pools · Read-only Solana wallet capital matching</p>
       </div>
     </div>
     <div class="topbar-actions">
+      <span id="cgAttrHeader" class="pill pill-cg">Data by Coingecko API</span>
       <span id="asOfBadge" class="pill pill-muted">Snapshot: --</span>
       <button id="copyRpcBtn" class="btn btn-ghost" type="button">Copy Solana RPC</button>
       <button id="openMethodBtn" class="btn btn-ghost" type="button">Model Calibration</button>
@@ -28,11 +29,13 @@
     </div>
   </header>
 
+  <section id="cgMarketBar" class="market-bar" aria-label="Live CoinGecko Solana market bar"></section>
+
   <section id="walletBar" class="wallet-bar" aria-label="Solana wallet capital matcher">
     <div class="wallet-left">
       <span class="wallet-dot" id="walletDot"></span>
       <div id="walletSummary" class="wallet-summary">
-        <strong>Read-Only Solana Wallet Matcher:</strong> Connect Phantom/Solflare or inspect any Solana address to auto-match pre-token protocols to your live SOL + USDC capital tier (zero transaction signing).
+        <strong>Read-Only Solana Wallet Matcher:</strong> Connect Phantom/Solflare or inspect any Solana address to auto-match pre-token protocols using live CoinGecko SOL price + Mainnet RPC balances.
       </div>
     </div>
     <div class="wallet-controls">
@@ -45,67 +48,107 @@
   <section id="kpiGrid" class="kpi-grid" aria-label="Solana ecosystem KPIs"></section>
   <section id="fitBar" class="fit-bar" aria-label="Live Solana valuation fit"></section>
 
-  <section class="toolbar" aria-label="Filters and sorting">
-    <div class="toolbar-row">
-      <label class="field">
-        <span>Search Protocol</span>
-        <input id="searchInput" type="search" placeholder="Name, slug, or category...">
-      </label>
-      <label class="field">
-        <span>Category</span>
-        <select id="catSelect"><option value="">All Categories</option></select>
-      </label>
-      <label class="field">
-        <span>Capital Tier</span>
-        <select id="capSelect">
-          <option value="">All Tiers</option>
-          <option value="100">$100</option>
-          <option value="300">$300</option>
-          <option value="1000">$1,000</option>
-          <option value="2500">$2,500</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>Risk Hygiene</span>
-        <select id="riskSelect">
-          <option value="">All Protocols</option>
-          <option value="clean">Clean Only</option>
-          <option value="flagged">Has Risk Flag</option>
-        </select>
-      </label>
+  <nav class="view-tabs" aria-label="Primary views">
+    <div class="tab-group">
+      <button id="tabRadarBtn" class="tab-btn active" type="button">Pre-Token Launch Radar (<span id="radarTabCount">--</span>)</button>
+      <button id="tabPoolsBtn" class="tab-btn" type="button">Solana Long-Tail Pool Pulse (<span id="poolsTabCount">--</span>)</button>
     </div>
-    <div class="toolbar-toggles">
-      <button id="nativeToggle" class="chip" type="button" aria-pressed="false">Solana-Native Only</button>
-      <button id="evToggle" class="chip" type="button" aria-pressed="false">Positive Net EV</button>
-      <button id="fitWalletToggle" class="chip" type="button" aria-pressed="false">Fits My Wallet</button>
-      <button id="savedToggle" class="chip" type="button" aria-pressed="false">My Watchlist (<span id="savedCount">0</span>)</button>
-      <button id="resetBtn" class="btn-link" type="button">Reset</button>
-      <span id="resultCount" class="result-count">Showing -- rows</span>
+    <div class="export-group">
+      <button id="exportCsvBtn" class="btn btn-ghost" type="button">Export CSV</button>
+      <button id="exportJsonBtn" class="btn btn-ghost" type="button">Export JSON</button>
+    </div>
+  </nav>
+
+  <section id="radarView">
+    <section class="toolbar" aria-label="Filters and sorting">
+      <div class="toolbar-row">
+        <label class="field">
+          <span>Search Protocol</span>
+          <input id="searchInput" type="search" placeholder="Name, slug, or category...">
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select id="catSelect"><option value="">All Categories</option></select>
+        </label>
+        <label class="field">
+          <span>Capital Tier</span>
+          <select id="capSelect">
+            <option value="">All Tiers</option>
+            <option value="100">$100</option>
+            <option value="300">$300</option>
+            <option value="1000">$1,000</option>
+            <option value="2500">$2,500</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Risk Hygiene</span>
+          <select id="riskSelect">
+            <option value="">All Protocols</option>
+            <option value="clean">Clean Only</option>
+            <option value="flagged">Has Risk Flag</option>
+          </select>
+        </label>
+      </div>
+      <div class="toolbar-toggles">
+        <button id="nativeToggle" class="chip" type="button" aria-pressed="false">Solana-Native Only</button>
+        <button id="evToggle" class="chip" type="button" aria-pressed="false">Positive Net EV</button>
+        <button id="fitWalletToggle" class="chip" type="button" aria-pressed="false">Fits My Wallet</button>
+        <button id="savedToggle" class="chip" type="button" aria-pressed="false">My Watchlist (<span id="savedCount">0</span>)</button>
+        <button id="resetBtn" class="btn-link" type="button">Reset</button>
+        <span id="resultCount" class="result-count">Showing -- rows</span>
+      </div>
+    </section>
+
+    <main class="table-wrap">
+      <table class="radar-table">
+        <thead>
+          <tr>
+            <th style="width:36px">★</th>
+            <th class="num"><button class="sort-btn active" data-sort="rank" type="button">Rank</button></th>
+            <th>Protocol &amp; Solana Fit</th>
+            <th>Category</th>
+            <th class="num"><button class="sort-btn" data-sort="tvl" type="button">Solana TVL</button></th>
+            <th class="num"><button class="sort-btn" data-sort="growth" type="button">7d Δ</button></th>
+            <th class="num"><button class="sort-btn" data-sort="implied" type="button">Implied FDV &amp; 90% CI</button></th>
+            <th class="num"><button class="sort-btn" data-sort="odds" type="button">1Y Odds</button></th>
+            <th class="num"><button class="sort-btn" data-sort="ev" type="button">Net EV ($)</button></th>
+            <th class="num"><button class="sort-btn" data-sort="age" type="button">Age</button></th>
+          </tr>
+        </thead>
+        <tbody id="boardBody"></tbody>
+      </table>
+    </main>
+  </section>
+
+  <section id="poolsPanel" class="hidden" aria-label="Solana Long-Tail Pool Pulse">
+    <div class="pools-header">
+      <div>
+        <h2>Solana Long-Tail Pool Pulse</h2>
+        <p class="muted">Live trending onchain Solana liquidity pools from GeckoTerminal (CoinGecko Onchain API)</p>
+      </div>
+      <span class="pill pill-cg">Data by Coingecko API</span>
+    </div>
+    <div class="table-wrap">
+      <table class="radar-table">
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Pool Pair &amp; Address</th>
+            <th>Solana DEX</th>
+            <th class="num">24h Volume</th>
+            <th class="num">Liquidity (USD)</th>
+            <th class="num">24h Price Δ</th>
+            <th class="num">24h Txns</th>
+            <th class="num">Created</th>
+          </tr>
+        </thead>
+        <tbody id="poolsBody"></tbody>
+      </table>
     </div>
   </section>
 
-  <main class="table-wrap">
-    <table class="radar-table">
-      <thead>
-        <tr>
-          <th style="width:36px">★</th>
-          <th class="num"><button class="sort-btn active" data-sort="rank" type="button">Rank</button></th>
-          <th>Protocol &amp; Solana Fit</th>
-          <th>Category</th>
-          <th class="num"><button class="sort-btn" data-sort="tvl" type="button">Solana TVL</button></th>
-          <th class="num"><button class="sort-btn" data-sort="growth" type="button">7d Δ</button></th>
-          <th class="num"><button class="sort-btn" data-sort="implied" type="button">Implied FDV &amp; 90% CI</button></th>
-          <th class="num"><button class="sort-btn" data-sort="odds" type="button">1Y Odds</button></th>
-          <th class="num"><button class="sort-btn" data-sort="ev" type="button">Net EV ($)</button></th>
-          <th class="num"><button class="sort-btn" data-sort="age" type="button">Age</button></th>
-        </tr>
-      </thead>
-      <tbody id="boardBody"></tbody>
-    </table>
-  </main>
-
   <footer class="footer">
-    <span>Built for Superteam Agentic Engineering Grants · MIT Licensed · Live data via DefiLlama public API &amp; Solana Mainnet RPC</span>
+    <span><strong>Data by Coingecko API</strong> · Built for CoinGecko × Superteam Long Tail Track · MIT Licensed · Live Solana Mainnet RPC &amp; DefiLlama TVL</span>
     <span id="toastMsg" class="toast" aria-live="polite"></span>
   </footer>
 </div>
@@ -127,8 +170,9 @@
 <aside id="methodDrawer" class="drawer drawer-wide hidden" aria-label="Solana model calibration">
   <div class="drawer-head">
     <div>
-      <h2>Solana Valuation Calibration &amp; Tokened Peers</h2>
-      <p class="muted">5-fold out-of-sample cross-validation on live Solana-ecosystem tokened protocols</p>
+      <div class="badge-row"><span class="pill pill-cg">Data by Coingecko API</span></div>
+      <h2>Solana FDV Valuation Calibration &amp; CoinGecko Peers</h2>
+      <p class="muted">5-fold out-of-sample cross-validation on live Solana-ecosystem CoinGecko FDV &amp; DefiLlama TVL</p>
     </div>
     <button id="closeMethodBtn" class="icon-btn" type="button" aria-label="Close">&times;</button>
   </div>

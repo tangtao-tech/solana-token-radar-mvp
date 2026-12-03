@@ -66,10 +66,11 @@ async function rpcCall(method, params) {
   throw lastErr || new Error('Solana RPC unavailable');
 }
 
-export async function fetchWalletSnapshot(pubkey) {
+export async function fetchWalletSnapshot(pubkey, solPriceUsd = SOL_REF_USD) {
   if (!isValidSolanaAddress(pubkey)) {
     throw new Error('Invalid base58 Solana address.');
   }
+  const effectiveSolPrice = typeof solPriceUsd === 'number' && solPriceUsd > 0 ? solPriceUsd : SOL_REF_USD;
   try {
     const [balRes, tokRes] = await Promise.all([
       rpcCall('getBalance', [pubkey, { commitment: 'confirmed' }]),
@@ -90,12 +91,13 @@ export async function fetchWalletSnapshot(pubkey) {
       if (uiAmt > 0) nonZeroSplCount += 1;
       if (info?.mint === USDC_MINT) usdcBalance += uiAmt;
     }
-    const deployableUsd = Math.round(usdcBalance + Math.max(0, solBalance - 0.05) * SOL_REF_USD * 0.8);
+    const deployableUsd = Math.round(usdcBalance + Math.max(0, solBalance - 0.05) * effectiveSolPrice * 0.8);
     return {
       ok: true,
       pubkey,
       solBalance,
       usdcBalance,
+      solPriceUsd: effectiveSolPrice,
       splAccountCount: accounts.length,
       nonZeroSplCount,
       deployableUsd,
