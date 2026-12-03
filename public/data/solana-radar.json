@@ -1,0 +1,3574 @@
+{
+  "as_of": "2026-12-03",
+  "fetched_at": "2026-12-03T04:13:23.447Z",
+  "source": "https://api.llama.fi/protocols",
+  "meta": {
+    "model_version": "sol-radar-cv2",
+    "n_solana_total": 238,
+    "n_tokened_fit": 25,
+    "n_pre_token_ranked": 44,
+    "n_solana_native": 34,
+    "n_positive_ev": 19,
+    "model_a": {
+      "beta0": 1.7145,
+      "beta1_log_tvl": 0.6455,
+      "r2": 0.3496,
+      "rmse": 0.9122,
+      "medape_pct": 84.67
+    },
+    "model_b": {
+      "beta0": 2.728,
+      "beta1_log_tvl": 0.6538,
+      "beta2_growth_7d": -0.0653,
+      "beta3_log_age": -0.3787,
+      "ridge_lambda": 12,
+      "category_effects": {
+        "Dexs": 0.0224,
+        "Liquid Restaking": -0.0727,
+        "RWA": 0.0413
+      },
+      "r2": 0.3102,
+      "rmse": 0.9394,
+      "medape_pct": 88.88
+    },
+    "ensemble": {
+      "weight_a": 0.85,
+      "weight_b": 0.15,
+      "resid_q05_log10": -1.2529,
+      "resid_q95_log10": 1.2955,
+      "r2": 0.3456,
+      "rmse": 0.915,
+      "medape_pct": 83.85
+    },
+    "survival_buckets": [
+      {
+        "label": "0-90d (Early)",
+        "min_days": 0,
+        "max_days": 89,
+        "n_peers": 0,
+        "odds_1y": 0.304
+      },
+      {
+        "label": "90-180d (Growth)",
+        "min_days": 90,
+        "max_days": 179,
+        "n_peers": 2,
+        "odds_1y": 0.366
+      },
+      {
+        "label": "180-365d (Prime)",
+        "min_days": 180,
+        "max_days": 364,
+        "n_peers": 2,
+        "odds_1y": 0.318
+      },
+      {
+        "label": "365-730d (Mature)",
+        "min_days": 365,
+        "max_days": 729,
+        "n_peers": 4,
+        "odds_1y": 0.335
+      },
+      {
+        "label": "730d+ (Veteran)",
+        "min_days": 730,
+        "max_days": 100000,
+        "n_peers": 12,
+        "odds_1y": 0.49
+      }
+    ]
+  },
+  "rows": [
+    {
+      "slug": "steakhouse-financial",
+      "name": "Steakhouse Financial",
+      "category": "Risk Curators",
+      "chains": [
+        "Base",
+        "Ethereum",
+        "Robinhood Chain",
+        "Arbitrum",
+        "Solana",
+        "Monad",
+        "Arc",
+        "Katana",
+        "Polygon",
+        "Unichain",
+        "Corn"
+      ],
+      "solana_native": false,
+      "tvl_usd": 2486943304,
+      "solana_tvl_usd": 48750521,
+      "change_7d": -2.25,
+      "listed_at": "2025-05-20",
+      "age_days": 561,
+      "url": "https://www.steakhouse.financial/",
+      "implied_value_usd": 61211748,
+      "implied_low_usd": 3419281,
+      "implied_high_usd": 1208745260,
+      "model_a_usd": 60130985,
+      "model_b_usd": 67713420,
+      "launch_odds_1y": 0.329,
+      "risk_flags": [
+        "TVL_DOUBLE_COUNT"
+      ],
+      "comparables": [
+        {
+          "slug": "portal",
+          "name": "Portal",
+          "symbol": "W",
+          "tvl_usd": 1182344499,
+          "mcap_usd": 62079328,
+          "mcap_tvl_ratio": 0.053
+        },
+        {
+          "slug": "huma",
+          "name": "Huma",
+          "symbol": "HUMA",
+          "tvl_usd": 406624490,
+          "mcap_usd": 11050820,
+          "mcap_tvl_ratio": 0.027
+        },
+        {
+          "slug": "lido",
+          "name": "Lido",
+          "symbol": "LDO",
+          "tvl_usd": 16051632286,
+          "mcap_usd": 194633547,
+          "mcap_tvl_ratio": 0.012
+        }
+      ],
+      "ev": {
+        "capital_usd": 300,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 1.11,
+        "total_cost_usd": 1.23,
+        "gross_ev_usd": 14.87,
+        "net_ev_usd": 13.64,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.00092
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $300 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $300 USDC into Steakhouse Financial's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $300, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Steakhouse Financial Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $1.11.",
+        "Track official Steakhouse Financial points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 1
+    },
+    {
+      "slug": "gauntlet",
+      "name": "Gauntlet",
+      "category": "Risk Curators",
+      "chains": [
+        "Base",
+        "Binance",
+        "Ethereum",
+        "Arbitrum",
+        "Arc",
+        "Stable",
+        "Morph",
+        "X Layer",
+        "Solana",
+        "Hyperliquid L1",
+        "Polygon",
+        "Optimism",
+        "Unichain",
+        "Katana",
+        "Tempo"
+      ],
+      "solana_native": false,
+      "tvl_usd": 1601147553,
+      "solana_tvl_usd": 5622713,
+      "change_7d": 1.01,
+      "listed_at": "2025-05-20",
+      "age_days": 561,
+      "url": "https://www.gauntlet.xyz",
+      "implied_value_usd": 46008859,
+      "implied_low_usd": 2570049,
+      "implied_high_usd": 908534586,
+      "model_a_usd": 45254541,
+      "model_b_usd": 50527076,
+      "launch_odds_1y": 0.338,
+      "risk_flags": [
+        "TVL_DOUBLE_COUNT"
+      ],
+      "comparables": [
+        {
+          "slug": "portal",
+          "name": "Portal",
+          "symbol": "W",
+          "tvl_usd": 1182344499,
+          "mcap_usd": 62079328,
+          "mcap_tvl_ratio": 0.053
+        },
+        {
+          "slug": "huma",
+          "name": "Huma",
+          "symbol": "HUMA",
+          "tvl_usd": 406624490,
+          "mcap_usd": 11050820,
+          "mcap_tvl_ratio": 0.027
+        },
+        {
+          "slug": "solstice",
+          "name": "Solstice",
+          "symbol": "SLX",
+          "tvl_usd": 187467767,
+          "mcap_usd": 15750920,
+          "mcap_tvl_ratio": 0.084
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 33.19,
+        "net_ev_usd": 32.7,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.00267
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into Gauntlet's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Gauntlet Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Gauntlet points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 2
+    },
+    {
+      "slug": "upshift",
+      "name": "Upshift",
+      "category": "Onchain Capital Allocator",
+      "chains": [
+        "Ethereum",
+        "Stellar",
+        "Flare",
+        "Monad",
+        "Hyperliquid L1",
+        "Avalanche",
+        "Solana",
+        "Fluent",
+        "Plasma",
+        "Base",
+        "Citrea",
+        "Sui",
+        "Binance",
+        "Mezo",
+        "Ink"
+      ],
+      "solana_native": false,
+      "tvl_usd": 587049627,
+      "solana_tvl_usd": 9427185,
+      "change_7d": 19.39,
+      "listed_at": "2024-12-04",
+      "age_days": 728,
+      "url": "https://app.upshift.finance",
+      "implied_value_usd": 23594639,
+      "implied_low_usd": 1317994,
+      "implied_high_usd": 465922122,
+      "model_a_usd": 23680692,
+      "model_b_usd": 23112879,
+      "launch_odds_1y": 0.383,
+      "risk_flags": [
+        "TVL_DOUBLE_COUNT"
+      ],
+      "comparables": [
+        {
+          "slug": "huma",
+          "name": "Huma",
+          "symbol": "HUMA",
+          "tvl_usd": 406624490,
+          "mcap_usd": 11050820,
+          "mcap_tvl_ratio": 0.027
+        },
+        {
+          "slug": "portal",
+          "name": "Portal",
+          "symbol": "W",
+          "tvl_usd": 1182344499,
+          "mcap_usd": 62079328,
+          "mcap_tvl_ratio": 0.053
+        },
+        {
+          "slug": "solstice",
+          "name": "Solstice",
+          "symbol": "SLX",
+          "tvl_usd": 187467767,
+          "mcap_usd": 15750920,
+          "mcap_tvl_ratio": 0.084
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 11.5,
+        "net_ev_usd": 11.01,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.00159
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into Upshift's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Upshift Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Upshift points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 3
+    },
+    {
+      "slug": "onre",
+      "name": "OnRe",
+      "category": "RWA",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 295890239,
+      "solana_tvl_usd": 295890239,
+      "change_7d": 2.02,
+      "listed_at": "2025-07-14",
+      "age_days": 506,
+      "url": "https://app.onre.finance",
+      "implied_value_usd": 15748358,
+      "implied_low_usd": 879701,
+      "implied_high_usd": 310982023,
+      "model_a_usd": 15217333,
+      "model_b_usd": 19127147,
+      "launch_odds_1y": 0.34,
+      "risk_flags": [],
+      "comparables": [
+        {
+          "slug": "huma",
+          "name": "Huma",
+          "symbol": "HUMA",
+          "tvl_usd": 406624490,
+          "mcap_usd": 11050820,
+          "mcap_tvl_ratio": 0.027
+        },
+        {
+          "slug": "kaio",
+          "name": "KAIO",
+          "symbol": "KAIO",
+          "tvl_usd": 34656779,
+          "mcap_usd": 10887633,
+          "mcap_tvl_ratio": 0.314
+        },
+        {
+          "slug": "mansory",
+          "name": "Mansory",
+          "symbol": "MNSRY",
+          "tvl_usd": 5317051,
+          "mcap_usd": 5317798,
+          "mcap_tvl_ratio": 1
+        }
+      ],
+      "ev": {
+        "capital_usd": 1000,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 3.7,
+        "total_cost_usd": 3.82,
+        "gross_ev_usd": 2.17,
+        "net_ev_usd": -1.65,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.00051
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $1000 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $1000 USDC or SOL into OnRe's core Solana vault using Phantom or Solflare. Gas: ~$0.015, Capital: $1000, Time: 8 min.",
+        "Execute one weekly rebalance, swap, or claim transaction on OnRe to maintain epoch streaks. Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $3.70.",
+        "Track official OnRe points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 4
+    },
+    {
+      "slug": "rockawayx",
+      "name": "RockawayX",
+      "category": "Risk Curators",
+      "chains": [
+        "Ethereum",
+        "Solana",
+        "Pharos",
+        "Monad",
+        "Base",
+        "Sei",
+        "Binance",
+        "Citrea",
+        "Etherlink",
+        "Plume Mainnet"
+      ],
+      "solana_native": false,
+      "tvl_usd": 244120525,
+      "solana_tvl_usd": 59275327,
+      "change_7d": -8.77,
+      "listed_at": "2026-03-26",
+      "age_days": 251,
+      "url": "https://rockawayx.com/",
+      "implied_value_usd": 14299886,
+      "implied_low_usd": 798790,
+      "implied_high_usd": 282379122,
+      "model_a_usd": 13440790,
+      "model_b_usd": 20314687,
+      "launch_odds_1y": 0.296,
+      "risk_flags": [
+        "TVL_DOUBLE_COUNT"
+      ],
+      "comparables": [
+        {
+          "slug": "solstice",
+          "name": "Solstice",
+          "symbol": "SLX",
+          "tvl_usd": 187467767,
+          "mcap_usd": 15750920,
+          "mcap_tvl_ratio": 0.084
+        },
+        {
+          "slug": "huma",
+          "name": "Huma",
+          "symbol": "HUMA",
+          "tvl_usd": 406624490,
+          "mcap_usd": 11050820,
+          "mcap_tvl_ratio": 0.027
+        },
+        {
+          "slug": "reservoir-protocol",
+          "name": "Reservoir Protocol",
+          "symbol": "DAM",
+          "tvl_usd": 93450856,
+          "mcap_usd": 575958,
+          "mcap_tvl_ratio": 0.006
+        }
+      ],
+      "ev": {
+        "capital_usd": 300,
+        "hold_days": 45,
+        "active_mins": 32,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.15,
+        "opp_cost_usd": 1.66,
+        "total_cost_usd": 1.81,
+        "gross_ev_usd": 2.57,
+        "net_ev_usd": 0.76,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.00076
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $300 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $300 USDC into RockawayX's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $300, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top RockawayX Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (6 tx): ~$0.09, Time: 12 min.",
+        "Hold active Solana position for 45 days across multiple snapshots. Opp. cost (4.5% APR): $1.66.",
+        "Track official RockawayX points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.150."
+      ],
+      "rank": 5
+    },
+    {
+      "slug": "hyperithm",
+      "name": "Hyperithm",
+      "category": "Risk Curators",
+      "chains": [
+        "Monad",
+        "Ethereum",
+        "Arbitrum",
+        "Plasma",
+        "Solana",
+        "Hyperliquid L1",
+        "Katana",
+        "Stable",
+        "Binance",
+        "XRPL EVM"
+      ],
+      "solana_native": false,
+      "tvl_usd": 168466314,
+      "solana_tvl_usd": 34428,
+      "change_7d": -6.56,
+      "listed_at": "2025-05-20",
+      "age_days": 561,
+      "url": "https://www.hyperithm.com",
+      "implied_value_usd": 10743567,
+      "implied_low_usd": 600134,
+      "implied_high_usd": 212152662,
+      "model_a_usd": 10579015,
+      "model_b_usd": 11725560,
+      "launch_odds_1y": 0.319,
+      "risk_flags": [
+        "TVL_DOUBLE_COUNT",
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "solstice",
+          "name": "Solstice",
+          "symbol": "SLX",
+          "tvl_usd": 187467767,
+          "mcap_usd": 15750920,
+          "mcap_tvl_ratio": 0.084
+        },
+        {
+          "slug": "reservoir-protocol",
+          "name": "Reservoir Protocol",
+          "symbol": "DAM",
+          "tvl_usd": 93450856,
+          "mcap_usd": 575958,
+          "mcap_tvl_ratio": 0.006
+        },
+        {
+          "slug": "renzo",
+          "name": "Renzo",
+          "symbol": "REZ",
+          "tvl_usd": 74337916,
+          "mcap_usd": 26807409,
+          "mcap_tvl_ratio": 0.361
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 8.23,
+        "net_ev_usd": 7.74,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into Hyperithm's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Hyperithm Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Hyperithm points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 6
+    },
+    {
+      "slug": "bisonfi",
+      "name": "BisonFi",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 20961297,
+      "solana_tvl_usd": 20961297,
+      "change_7d": 1.73,
+      "listed_at": "2026-08-26",
+      "age_days": 98,
+      "url": null,
+      "implied_value_usd": 3098783,
+      "implied_low_usd": 173098,
+      "implied_high_usd": 61191501,
+      "model_a_usd": 2755710,
+      "model_b_usd": 6024907,
+      "launch_odds_1y": 0.37,
+      "risk_flags": [],
+      "comparables": [
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "thorchain-dex",
+          "name": "THORChain DEX",
+          "symbol": "RUNE",
+          "tvl_usd": 55560819,
+          "mcap_usd": 186325475,
+          "mcap_tvl_ratio": 3.354
+        },
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        }
+      ],
+      "ev": {
+        "capital_usd": 300,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 2.22,
+        "total_cost_usd": 2.42,
+        "gross_ev_usd": 1.97,
+        "net_ev_usd": -0.45,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.00215
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $300 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $300 concentrated liquidity in BisonFi's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $300, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on BisonFi (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $2.22.",
+        "Track official BisonFi points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 7
+    },
+    {
+      "slug": "neutral-trade",
+      "name": "Neutral Trade",
+      "category": "Onchain Capital Allocator",
+      "chains": [
+        "Solana",
+        "Robinhood Chain",
+        "Ethereum",
+        "Monad"
+      ],
+      "solana_native": false,
+      "tvl_usd": 19817456,
+      "solana_tvl_usd": 18630842,
+      "change_7d": -2.61,
+      "listed_at": "2024-12-23",
+      "age_days": 709,
+      "url": "https://www.neutral.trade/",
+      "implied_value_usd": 2653970,
+      "implied_low_usd": 148250,
+      "implied_high_usd": 52407803,
+      "model_a_usd": 2657684,
+      "model_b_usd": 2633020,
+      "launch_odds_1y": 0.328,
+      "risk_flags": [
+        "TVL_DOUBLE_COUNT"
+      ],
+      "comparables": [
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "kaio",
+          "name": "KAIO",
+          "symbol": "KAIO",
+          "tvl_usd": 34656779,
+          "mcap_usd": 10887633,
+          "mcap_tvl_ratio": 0.314
+        },
+        {
+          "slug": "kyros",
+          "name": "Kyros",
+          "symbol": "KYROS",
+          "tvl_usd": 9940579,
+          "mcap_usd": 169219,
+          "mcap_tvl_ratio": 0.017
+        }
+      ],
+      "ev": {
+        "capital_usd": 300,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 1.11,
+        "total_cost_usd": 1.23,
+        "gross_ev_usd": 1.68,
+        "net_ev_usd": 0.45,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.00242
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $300 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $300 USDC into Neutral Trade's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $300, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Neutral Trade Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $1.11.",
+        "Track official Neutral Trade points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 8
+    },
+    {
+      "slug": "lulo",
+      "name": "Lulo",
+      "category": "Yield Aggregator",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 20045538,
+      "solana_tvl_usd": 20045538,
+      "change_7d": -3.82,
+      "listed_at": "2024-08-17",
+      "age_days": 837,
+      "url": "https://lulo.fi/",
+      "implied_value_usd": 2649349,
+      "implied_low_usd": 147992,
+      "implied_high_usd": 52316564,
+      "model_a_usd": 2677387,
+      "model_b_usd": 2495924,
+      "launch_odds_1y": 0.48,
+      "risk_flags": [
+        "TVL_DOUBLE_COUNT"
+      ],
+      "comparables": [
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "kaio",
+          "name": "KAIO",
+          "symbol": "KAIO",
+          "tvl_usd": 34656779,
+          "mcap_usd": 10887633,
+          "mcap_tvl_ratio": 0.314
+        },
+        {
+          "slug": "kyros",
+          "name": "Kyros",
+          "symbol": "KYROS",
+          "tvl_usd": 9940579,
+          "mcap_usd": 169219,
+          "mcap_tvl_ratio": 0.017
+        }
+      ],
+      "ev": {
+        "capital_usd": 300,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 1.11,
+        "total_cost_usd": 1.23,
+        "gross_ev_usd": 2.28,
+        "net_ev_usd": 1.05,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.00224
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $300 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $300 USDC into Lulo's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $300, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Lulo Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $1.11.",
+        "Track official Lulo points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 9
+    },
+    {
+      "slug": "tessera-v",
+      "name": "Tessera V",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 9310871,
+      "solana_tvl_usd": 9310871,
+      "change_7d": 0.65,
+      "listed_at": "2026-08-29",
+      "age_days": 96,
+      "url": null,
+      "implied_value_usd": 1836031,
+      "implied_low_usd": 102560,
+      "implied_high_usd": 36256017,
+      "model_a_usd": 1632120,
+      "model_b_usd": 3577718,
+      "launch_odds_1y": 0.368,
+      "risk_flags": [],
+      "comparables": [
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "thorchain-dex",
+          "name": "THORChain DEX",
+          "symbol": "RUNE",
+          "tvl_usd": 55560819,
+          "mcap_usd": 186325475,
+          "mcap_tvl_ratio": 3.354
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.87,
+        "net_ev_usd": -0.07,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.00161
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $100 concentrated liquidity in Tessera V's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on Tessera V (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official Tessera V points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 10
+    },
+    {
+      "slug": "mezzanine",
+      "name": "Mezzanine",
+      "category": "Yield",
+      "chains": [
+        "Ethereum",
+        "Solana"
+      ],
+      "solana_native": false,
+      "tvl_usd": 6937712,
+      "solana_tvl_usd": 1505062,
+      "change_7d": 11.12,
+      "listed_at": "2026-10-27",
+      "age_days": 36,
+      "url": "https://mezz.finance/",
+      "implied_value_usd": 1587247,
+      "implied_low_usd": 88663,
+      "implied_high_usd": 31343291,
+      "model_a_usd": 1349826,
+      "model_b_usd": 3975489,
+      "launch_odds_1y": 0.332,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "solomon-usdv",
+          "name": "Solomon USDv",
+          "symbol": "SOLO",
+          "tvl_usd": 9020585,
+          "mcap_usd": 5064583,
+          "mcap_tvl_ratio": 0.561
+        },
+        {
+          "slug": "mansory",
+          "name": "Mansory",
+          "symbol": "MNSRY",
+          "tvl_usd": 5317051,
+          "mcap_usd": 5317798,
+          "mcap_tvl_ratio": 1
+        },
+        {
+          "slug": "streamflow",
+          "name": "Streamflow",
+          "symbol": "STREAM",
+          "tvl_usd": 9149465,
+          "mcap_usd": 1408634,
+          "mcap_tvl_ratio": 0.154
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 1.26,
+        "net_ev_usd": 0.32,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into Mezzanine's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Mezzanine Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official Mezzanine points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 11
+    },
+    {
+      "slug": "manifest-trade",
+      "name": "Manifest Trade",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 8273062,
+      "solana_tvl_usd": 8273062,
+      "change_7d": -7.95,
+      "listed_at": "2024-11-13",
+      "age_days": 749,
+      "url": "https://manifest.trade/",
+      "implied_value_usd": 1517293,
+      "implied_low_usd": 84756,
+      "implied_high_usd": 29961911,
+      "model_a_usd": 1512251,
+      "model_b_usd": 1546185,
+      "launch_odds_1y": 0.47,
+      "risk_flags": [],
+      "comparables": [
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "thorchain-dex",
+          "name": "THORChain DEX",
+          "symbol": "RUNE",
+          "tvl_usd": 55560819,
+          "mcap_usd": 186325475,
+          "mcap_tvl_ratio": 3.354
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 1.03,
+        "net_ev_usd": 0.54,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.00181
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $100 concentrated liquidity in Manifest Trade's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on Manifest Trade (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Manifest Trade points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 12
+    },
+    {
+      "slug": "bulk",
+      "name": "BULK",
+      "category": "Derivatives",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 7037785,
+      "solana_tvl_usd": 7037785,
+      "change_7d": 5.79,
+      "listed_at": "2026-06-08",
+      "age_days": 177,
+      "url": "https://www.bulk.trade/",
+      "implied_value_usd": 1467015,
+      "implied_low_usd": 81947,
+      "implied_high_usd": 28969063,
+      "model_a_usd": 1362361,
+      "model_b_usd": 2231378,
+      "launch_odds_1y": 0.38,
+      "risk_flags": [],
+      "comparables": [
+        {
+          "slug": "solomon-usdv",
+          "name": "Solomon USDv",
+          "symbol": "SOLO",
+          "tvl_usd": 9020585,
+          "mcap_usd": 5064583,
+          "mcap_tvl_ratio": 0.561
+        },
+        {
+          "slug": "streamflow",
+          "name": "Streamflow",
+          "symbol": "STREAM",
+          "tvl_usd": 9149465,
+          "mcap_usd": 1408634,
+          "mcap_tvl_ratio": 0.154
+        },
+        {
+          "slug": "mansory",
+          "name": "Mansory",
+          "symbol": "MNSRY",
+          "tvl_usd": 5317051,
+          "mcap_usd": 5317798,
+          "mcap_tvl_ratio": 1
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.95,
+        "net_ev_usd": 0.01,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.00213
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC margin into BULK on Solana and run a delta-neutral hedged perp position. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Roll or rebalance your hedged margin position weekly on BULK to accumulate consistent taker/maker volume. Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official BULK points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 13
+    },
+    {
+      "slug": "byreal",
+      "name": "Byreal",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 7385513,
+      "solana_tvl_usd": 7385513,
+      "change_7d": 0.07,
+      "listed_at": "2025-06-30",
+      "age_days": 521,
+      "url": "https://www.byreal.io/",
+      "implied_value_usd": 1436652,
+      "implied_low_usd": 80251,
+      "implied_high_usd": 28369484,
+      "model_a_usd": 1405437,
+      "model_b_usd": 1627089,
+      "launch_odds_1y": 0.335,
+      "risk_flags": [],
+      "comparables": [
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "thorchain-dex",
+          "name": "THORChain DEX",
+          "symbol": "RUNE",
+          "tvl_usd": 55560819,
+          "mcap_usd": 186325475,
+          "mcap_tvl_ratio": 3.354
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.78,
+        "net_ev_usd": 0.29,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.00203
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $100 concentrated liquidity in Byreal's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on Byreal (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Byreal points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 14
+    },
+    {
+      "slug": "scorch",
+      "name": "Scorch",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 4968836,
+      "solana_tvl_usd": 4968836,
+      "change_7d": -0.65,
+      "listed_at": "2026-08-28",
+      "age_days": 96,
+      "url": null,
+      "implied_value_usd": 1223560,
+      "implied_low_usd": 68348,
+      "implied_high_usd": 24161574,
+      "model_a_usd": 1088201,
+      "model_b_usd": 2377655,
+      "launch_odds_1y": 0.364,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "thorchain-dex",
+          "name": "THORChain DEX",
+          "symbol": "RUNE",
+          "tvl_usd": 55560819,
+          "mcap_usd": 186325475,
+          "mcap_tvl_ratio": 3.354
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 1.07,
+        "net_ev_usd": 0.13,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $100 concentrated liquidity in Scorch's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on Scorch (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official Scorch points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 15
+    },
+    {
+      "slug": "goonfi",
+      "name": "GoonFi",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 3576770,
+      "solana_tvl_usd": 3576770,
+      "change_7d": -0.74,
+      "listed_at": "2026-08-31",
+      "age_days": 93,
+      "url": null,
+      "implied_value_usd": 991018,
+      "implied_low_usd": 55358,
+      "implied_high_usd": 19569591,
+      "model_a_usd": 880156,
+      "model_b_usd": 1941066,
+      "launch_odds_1y": 0.364,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "thorchain-dex",
+          "name": "THORChain DEX",
+          "symbol": "RUNE",
+          "tvl_usd": 55560819,
+          "mcap_usd": 186325475,
+          "mcap_tvl_ratio": 3.354
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.87,
+        "net_ev_usd": -0.07,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $100 concentrated liquidity in GoonFi's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on GoonFi (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official GoonFi points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 16
+    },
+    {
+      "slug": "vectis-finance",
+      "name": "Vectis Finance",
+      "category": "Yield",
+      "chains": [
+        "Ethereum",
+        "Solana"
+      ],
+      "solana_native": false,
+      "tvl_usd": 4234323,
+      "solana_tvl_usd": 1645806,
+      "change_7d": -0.13,
+      "listed_at": "2024-12-05",
+      "age_days": 727,
+      "url": "https://vectis.finance",
+      "implied_value_usd": 976261,
+      "implied_low_usd": 54534,
+      "implied_high_usd": 19278179,
+      "model_a_usd": 981450,
+      "model_b_usd": 947373,
+      "launch_odds_1y": 0.335,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "mansory",
+          "name": "Mansory",
+          "symbol": "MNSRY",
+          "tvl_usd": 5317051,
+          "mcap_usd": 5317798,
+          "mcap_tvl_ratio": 1
+        },
+        {
+          "slug": "stafi",
+          "name": "Stafi",
+          "symbol": "FIS",
+          "tvl_usd": 3162106,
+          "mcap_usd": 213340,
+          "mcap_tvl_ratio": 0.067
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.78,
+        "net_ev_usd": 0.29,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into Vectis Finance's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Vectis Finance Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Vectis Finance points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 17
+    },
+    {
+      "slug": "quarry",
+      "name": "Quarry",
+      "category": "Yield",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 4417080,
+      "solana_tvl_usd": 4417080,
+      "change_7d": -0.24,
+      "listed_at": "2021-11-19",
+      "age_days": 1839,
+      "url": "https://quarry.so",
+      "implied_value_usd": 951853,
+      "implied_low_usd": 53170,
+      "implied_high_usd": 18796183,
+      "model_a_usd": 1008587,
+      "model_b_usd": 685629,
+      "launch_odds_1y": 0.489,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "mansory",
+          "name": "Mansory",
+          "symbol": "MNSRY",
+          "tvl_usd": 5317051,
+          "mcap_usd": 5317798,
+          "mcap_tvl_ratio": 1
+        },
+        {
+          "slug": "stafi",
+          "name": "Stafi",
+          "symbol": "FIS",
+          "tvl_usd": 3162106,
+          "mcap_usd": 213340,
+          "mcap_tvl_ratio": 0.067
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 1.12,
+        "net_ev_usd": 0.63,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into Quarry's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Quarry Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Quarry points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 18
+    },
+    {
+      "slug": "bumpin-trade",
+      "name": "Bumpin Trade",
+      "category": "Derivatives",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 3808500,
+      "solana_tvl_usd": 3808500,
+      "change_7d": 0.15,
+      "listed_at": "2025-03-19",
+      "age_days": 623,
+      "url": "https://www.bumpin.trade/",
+      "implied_value_usd": 919546,
+      "implied_low_usd": 51366,
+      "implied_high_usd": 18158222,
+      "model_a_usd": 916552,
+      "model_b_usd": 936696,
+      "launch_odds_1y": 0.335,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "stafi",
+          "name": "Stafi",
+          "symbol": "FIS",
+          "tvl_usd": 3162106,
+          "mcap_usd": 213340,
+          "mcap_tvl_ratio": 0.067
+        },
+        {
+          "slug": "mansory",
+          "name": "Mansory",
+          "symbol": "MNSRY",
+          "tvl_usd": 5317051,
+          "mcap_usd": 5317798,
+          "mcap_tvl_ratio": 1
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.74,
+        "net_ev_usd": 0.25,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC margin into Bumpin Trade on Solana and run a delta-neutral hedged perp position. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Roll or rebalance your hedged margin position weekly on Bumpin Trade to accumulate consistent taker/maker volume. Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Bumpin Trade points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 19
+    },
+    {
+      "slug": "hadronfi",
+      "name": "HadronFi",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 2150266,
+      "solana_tvl_usd": 2150266,
+      "change_7d": null,
+      "listed_at": "2026-11-30",
+      "age_days": 2,
+      "url": null,
+      "implied_value_usd": 867152,
+      "implied_low_usd": 48439,
+      "implied_high_usd": 17123608,
+      "model_a_usd": 633741,
+      "model_b_usd": 5126290,
+      "launch_odds_1y": 0.304,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "thorchain-dex",
+          "name": "THORChain DEX",
+          "symbol": "RUNE",
+          "tvl_usd": 55560819,
+          "mcap_usd": 186325475,
+          "mcap_tvl_ratio": 3.354
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.63,
+        "net_ev_usd": -0.31,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $100 concentrated liquidity in HadronFi's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on HadronFi (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official HadronFi points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 20
+    },
+    {
+      "slug": "reflect-tranches",
+      "name": "Reflect Tranches",
+      "category": "Yield",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 2878075,
+      "solana_tvl_usd": 2878075,
+      "change_7d": -3.98,
+      "listed_at": "2026-09-02",
+      "age_days": 91,
+      "url": "https://tranches.reflect.money/",
+      "implied_value_usd": 856115,
+      "implied_low_usd": 47822,
+      "implied_high_usd": 16905664,
+      "model_a_usd": 764952,
+      "model_b_usd": 1620391,
+      "launch_odds_1y": 0.356,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "stafi",
+          "name": "Stafi",
+          "symbol": "FIS",
+          "tvl_usd": 3162106,
+          "mcap_usd": 213340,
+          "mcap_tvl_ratio": 0.067
+        },
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "nx-finance",
+          "name": "NX Finance",
+          "symbol": "NX",
+          "tvl_usd": 1915343,
+          "mcap_usd": 154845,
+          "mcap_tvl_ratio": 0.081
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.73,
+        "net_ev_usd": -0.21,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into Reflect Tranches's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Reflect Tranches Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official Reflect Tranches points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 21
+    },
+    {
+      "slug": "synatra",
+      "name": "Synatra",
+      "category": "Yield Aggregator",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 3044618,
+      "solana_tvl_usd": 3044618,
+      "change_7d": 1.3,
+      "listed_at": "2024-10-31",
+      "age_days": 762,
+      "url": "https://synatra.xyz",
+      "implied_value_usd": 786366,
+      "implied_low_usd": 43926,
+      "implied_high_usd": 15528336,
+      "model_a_usd": 793238,
+      "model_b_usd": 748534,
+      "launch_odds_1y": 0.493,
+      "risk_flags": [
+        "TVL_DOUBLE_COUNT",
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "stafi",
+          "name": "Stafi",
+          "symbol": "FIS",
+          "tvl_usd": 3162106,
+          "mcap_usd": 213340,
+          "mcap_tvl_ratio": 0.067
+        },
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "nx-finance",
+          "name": "NX Finance",
+          "symbol": "NX",
+          "tvl_usd": 1915343,
+          "mcap_usd": 154845,
+          "mcap_tvl_ratio": 0.081
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.93,
+        "net_ev_usd": 0.44,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into Synatra's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Synatra Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Synatra points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 22
+    },
+    {
+      "slug": "backyard-finance",
+      "name": "Backyard Finance",
+      "category": "Onchain Capital Allocator",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 1654315,
+      "solana_tvl_usd": 1654315,
+      "change_7d": null,
+      "listed_at": "2026-12-02",
+      "age_days": 0,
+      "url": null,
+      "implied_value_usd": 773037,
+      "implied_low_usd": 43182,
+      "implied_high_usd": 15265120,
+      "model_a_usd": 535068,
+      "model_b_usd": 6218452,
+      "launch_odds_1y": 0.304,
+      "risk_flags": [
+        "TVL_DOUBLE_COUNT",
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "nx-finance",
+          "name": "NX Finance",
+          "symbol": "NX",
+          "tvl_usd": 1915343,
+          "mcap_usd": 154845,
+          "mcap_tvl_ratio": 0.081
+        },
+        {
+          "slug": "hubble",
+          "name": "Hubble",
+          "symbol": "HBB",
+          "tvl_usd": 1356423,
+          "mcap_usd": 93955,
+          "mcap_tvl_ratio": 0.069
+        },
+        {
+          "slug": "fragmetric",
+          "name": "Fragmetric",
+          "symbol": "FRAG",
+          "tvl_usd": 1247910,
+          "mcap_usd": 65058,
+          "mcap_tvl_ratio": 0.052
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.56,
+        "net_ev_usd": -0.38,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into Backyard Finance's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Backyard Finance Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official Backyard Finance points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 23
+    },
+    {
+      "slug": "international-stable-currency",
+      "name": "International Stable Currency",
+      "category": "RWA",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 2376937,
+      "solana_tvl_usd": 2376937,
+      "change_7d": -1.26,
+      "listed_at": "2024-04-27",
+      "age_days": 949,
+      "url": null,
+      "implied_value_usd": 671621,
+      "implied_low_usd": 37517,
+      "implied_high_usd": 13262463,
+      "model_a_usd": 676092,
+      "model_b_usd": 646836,
+      "launch_odds_1y": 0.487,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "mansory",
+          "name": "Mansory",
+          "symbol": "MNSRY",
+          "tvl_usd": 5317051,
+          "mcap_usd": 5317798,
+          "mcap_tvl_ratio": 1
+        },
+        {
+          "slug": "kaio",
+          "name": "KAIO",
+          "symbol": "KAIO",
+          "tvl_usd": 34656779,
+          "mcap_usd": 10887633,
+          "mcap_tvl_ratio": 0.314
+        },
+        {
+          "slug": "huma",
+          "name": "Huma",
+          "symbol": "HUMA",
+          "tvl_usd": 406624490,
+          "mcap_usd": 11050820,
+          "mcap_tvl_ratio": 0.027
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.78,
+        "net_ev_usd": 0.29,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC or SOL into International Stable Currency's core Solana vault using Phantom or Solflare. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Execute one weekly rebalance, swap, or claim transaction on International Stable Currency to maintain epoch streaks. Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official International Stable Currency points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 24
+    },
+    {
+      "slug": "fluxbeam",
+      "name": "FluxBeam",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 2441766,
+      "solana_tvl_usd": 2441766,
+      "change_7d": -8.25,
+      "listed_at": "2023-06-01",
+      "age_days": 1280,
+      "url": null,
+      "implied_value_usd": 668587,
+      "implied_low_usd": 37347,
+      "implied_high_usd": 13202548,
+      "model_a_usd": 687938,
+      "model_b_usd": 568774,
+      "launch_odds_1y": 0.469,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "thorchain-dex",
+          "name": "THORChain DEX",
+          "symbol": "RUNE",
+          "tvl_usd": 55560819,
+          "mcap_usd": 186325475,
+          "mcap_tvl_ratio": 3.354
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.75,
+        "net_ev_usd": 0.26,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $100 concentrated liquidity in FluxBeam's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on FluxBeam (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official FluxBeam points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 25
+    },
+    {
+      "slug": "pascal",
+      "name": "Pascal",
+      "category": "Prediction Market",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 1704962,
+      "solana_tvl_usd": 1704962,
+      "change_7d": 0.23,
+      "listed_at": "2026-07-29",
+      "age_days": 126,
+      "url": "https://www.pascal.trade",
+      "implied_value_usd": 598565,
+      "implied_low_usd": 33436,
+      "implied_high_usd": 11819838,
+      "model_a_usd": 545585,
+      "model_b_usd": 1012018,
+      "launch_odds_1y": 0.367,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "nx-finance",
+          "name": "NX Finance",
+          "symbol": "NX",
+          "tvl_usd": 1915343,
+          "mcap_usd": 154845,
+          "mcap_tvl_ratio": 0.081
+        },
+        {
+          "slug": "hubble",
+          "name": "Hubble",
+          "symbol": "HBB",
+          "tvl_usd": 1356423,
+          "mcap_usd": 93955,
+          "mcap_tvl_ratio": 0.069
+        },
+        {
+          "slug": "fragmetric",
+          "name": "Fragmetric",
+          "symbol": "FRAG",
+          "tvl_usd": 1247910,
+          "mcap_usd": 65058,
+          "mcap_tvl_ratio": 0.052
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.53,
+        "net_ev_usd": -0.41,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC or SOL into Pascal's core Solana vault using Phantom or Solflare. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Execute one weekly rebalance, swap, or claim transaction on Pascal to maintain epoch streaks. Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official Pascal points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 26
+    },
+    {
+      "slug": "privacy-cash",
+      "name": "Privacy Cash",
+      "category": "Privacy",
+      "chains": [
+        "Solana",
+        "Base",
+        "Ethereum",
+        "Robinhood Chain",
+        "Binance"
+      ],
+      "solana_native": false,
+      "tvl_usd": 1698498,
+      "solana_tvl_usd": 1607170,
+      "change_7d": 31.18,
+      "listed_at": "2025-08-29",
+      "age_days": 460,
+      "url": "https://privacycash.org/",
+      "implied_value_usd": 551073,
+      "implied_low_usd": 30783,
+      "implied_high_usd": 10882006,
+      "model_a_usd": 544249,
+      "model_b_usd": 591387,
+      "launch_odds_1y": 0.413,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "nx-finance",
+          "name": "NX Finance",
+          "symbol": "NX",
+          "tvl_usd": 1915343,
+          "mcap_usd": 154845,
+          "mcap_tvl_ratio": 0.081
+        },
+        {
+          "slug": "hubble",
+          "name": "Hubble",
+          "symbol": "HBB",
+          "tvl_usd": 1356423,
+          "mcap_usd": 93955,
+          "mcap_tvl_ratio": 0.069
+        },
+        {
+          "slug": "fragmetric",
+          "name": "Fragmetric",
+          "symbol": "FRAG",
+          "tvl_usd": 1247910,
+          "mcap_usd": 65058,
+          "mcap_tvl_ratio": 0.052
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.55,
+        "net_ev_usd": 0.06,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC or SOL into Privacy Cash's core Solana vault using Phantom or Solflare. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Execute one weekly rebalance, swap, or claim transaction on Privacy Cash to maintain epoch streaks. Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Privacy Cash points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 27
+    },
+    {
+      "slug": "piggybank",
+      "name": "PiggyBank",
+      "category": "Yield",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 1289299,
+      "solana_tvl_usd": 1289299,
+      "change_7d": -2.84,
+      "listed_at": "2026-05-19",
+      "age_days": 197,
+      "url": "https://piggybank.fi",
+      "implied_value_usd": 487495,
+      "implied_low_usd": 27231,
+      "implied_high_usd": 9626543,
+      "model_a_usd": 455541,
+      "model_b_usd": 715833,
+      "launch_odds_1y": 0.311,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "fragmetric",
+          "name": "Fragmetric",
+          "symbol": "FRAG",
+          "tvl_usd": 1247910,
+          "mcap_usd": 65058,
+          "mcap_tvl_ratio": 0.052
+        },
+        {
+          "slug": "hubble",
+          "name": "Hubble",
+          "symbol": "HBB",
+          "tvl_usd": 1356423,
+          "mcap_usd": 93955,
+          "mcap_tvl_ratio": 0.069
+        },
+        {
+          "slug": "nx-finance",
+          "name": "NX Finance",
+          "symbol": "NX",
+          "tvl_usd": 1915343,
+          "mcap_usd": 154845,
+          "mcap_tvl_ratio": 0.081
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 45,
+        "active_mins": 32,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.15,
+        "opp_cost_usd": 0.55,
+        "total_cost_usd": 0.7,
+        "gross_ev_usd": 0.36,
+        "net_ev_usd": -0.34,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into PiggyBank's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top PiggyBank Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (6 tx): ~$0.09, Time: 12 min.",
+        "Hold active Solana position for 45 days across multiple snapshots. Opp. cost (4.5% APR): $0.55.",
+        "Track official PiggyBank points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.150."
+      ],
+      "rank": 28
+    },
+    {
+      "slug": "openbook",
+      "name": "OpenBook",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 1091906,
+      "solana_tvl_usd": 1091906,
+      "change_7d": 1.81,
+      "listed_at": "2022-11-29",
+      "age_days": 1464,
+      "url": null,
+      "implied_value_usd": 393390,
+      "implied_low_usd": 21975,
+      "implied_high_usd": 7768243,
+      "model_a_usd": 409209,
+      "model_b_usd": 314627,
+      "launch_odds_1y": 0.495,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "thorchain-dex",
+          "name": "THORChain DEX",
+          "symbol": "RUNE",
+          "tvl_usd": 55560819,
+          "mcap_usd": 186325475,
+          "mcap_tvl_ratio": 3.354
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.47,
+        "net_ev_usd": -0.02,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $100 concentrated liquidity in OpenBook's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on OpenBook (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official OpenBook points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 29
+    },
+    {
+      "slug": "katana",
+      "name": "Katana",
+      "category": "Options Vault",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 1061906,
+      "solana_tvl_usd": 1061906,
+      "change_7d": 0.05,
+      "listed_at": "2022-01-05",
+      "age_days": 1792,
+      "url": "https://app.katana.so",
+      "implied_value_usd": 379168,
+      "implied_low_usd": 21180,
+      "implied_high_usd": 7487407,
+      "model_a_usd": 401916,
+      "model_b_usd": 272547,
+      "launch_odds_1y": 0.49,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "fragmetric",
+          "name": "Fragmetric",
+          "symbol": "FRAG",
+          "tvl_usd": 1247910,
+          "mcap_usd": 65058,
+          "mcap_tvl_ratio": 0.052
+        },
+        {
+          "slug": "hubble",
+          "name": "Hubble",
+          "symbol": "HBB",
+          "tvl_usd": 1356423,
+          "mcap_usd": 93955,
+          "mcap_tvl_ratio": 0.069
+        },
+        {
+          "slug": "sat-rush",
+          "name": "Sat Rush",
+          "symbol": "RUSH",
+          "tvl_usd": 782319,
+          "mcap_usd": 2273678,
+          "mcap_tvl_ratio": 2.906
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.45,
+        "net_ev_usd": -0.04,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC or SOL into Katana's core Solana vault using Phantom or Solflare. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Execute one weekly rebalance, swap, or claim transaction on Katana to maintain epoch streaks. Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Katana points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 30
+    },
+    {
+      "slug": "atrix",
+      "name": "Atrix",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 807006,
+      "solana_tvl_usd": 807006,
+      "change_7d": -0.51,
+      "listed_at": null,
+      "age_days": null,
+      "url": null,
+      "implied_value_usd": 335837,
+      "implied_low_usd": 18760,
+      "implied_high_usd": 6631748,
+      "model_a_usd": 336658,
+      "model_b_usd": 331217,
+      "launch_odds_1y": 0.489,
+      "risk_flags": [
+        "AGE_UNKNOWN",
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "thorchain-dex",
+          "name": "THORChain DEX",
+          "symbol": "RUNE",
+          "tvl_usd": 55560819,
+          "mcap_usd": 186325475,
+          "mcap_tvl_ratio": 3.354
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 45,
+        "active_mins": 32,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.15,
+        "opp_cost_usd": 0.55,
+        "total_cost_usd": 0.7,
+        "gross_ev_usd": 0.39,
+        "net_ev_usd": -0.31,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $100 concentrated liquidity in Atrix's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on Atrix (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (6 tx): ~$0.09, Time: 12 min.",
+        "Hold active Solana position for 45 days across multiple snapshots. Opp. cost (4.5% APR): $0.55.",
+        "Track official Atrix points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.150."
+      ],
+      "rank": 31
+    },
+    {
+      "slug": "deriverse",
+      "name": "Deriverse",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 675923,
+      "solana_tvl_usd": 675923,
+      "change_7d": 85.19,
+      "listed_at": "2026-06-18",
+      "age_days": 168,
+      "url": "https://deriverse.io",
+      "implied_value_usd": 321525,
+      "implied_low_usd": 17960,
+      "implied_high_usd": 6349145,
+      "model_a_usd": 300263,
+      "model_b_usd": 473798,
+      "launch_odds_1y": 0.486,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "thorchain-dex",
+          "name": "THORChain DEX",
+          "symbol": "RUNE",
+          "tvl_usd": 55560819,
+          "mcap_usd": 186325475,
+          "mcap_tvl_ratio": 3.354
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.38,
+        "net_ev_usd": -0.56,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $100 concentrated liquidity in Deriverse's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on Deriverse (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official Deriverse points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 32
+    },
+    {
+      "slug": "archer-exchange",
+      "name": "Archer Exchange",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 638135,
+      "solana_tvl_usd": 638135,
+      "change_7d": -18.73,
+      "listed_at": "2026-05-26",
+      "age_days": 190,
+      "url": "https://archer.exchange",
+      "implied_value_usd": 313498,
+      "implied_low_usd": 17512,
+      "implied_high_usd": 6190637,
+      "model_a_usd": 289317,
+      "model_b_usd": 494059,
+      "launch_odds_1y": 0.271,
+      "risk_flags": [
+        "TVL_OUTFLOW",
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "saber",
+          "name": "Saber",
+          "symbol": "SBR",
+          "tvl_usd": 4021176,
+          "mcap_usd": 91185,
+          "mcap_tvl_ratio": 0.023
+        },
+        {
+          "slug": "serum",
+          "name": "Serum",
+          "symbol": "SRM",
+          "tvl_usd": 14319806,
+          "mcap_usd": 1177911,
+          "mcap_tvl_ratio": 0.082
+        },
+        {
+          "slug": "thorchain-dex",
+          "name": "THORChain DEX",
+          "symbol": "RUNE",
+          "tvl_usd": 55560819,
+          "mcap_usd": 186325475,
+          "mcap_tvl_ratio": 3.354
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 45,
+        "active_mins": 32,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.15,
+        "opp_cost_usd": 0.55,
+        "total_cost_usd": 0.7,
+        "gross_ev_usd": 0.2,
+        "net_ev_usd": -0.5,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $100 concentrated liquidity in Archer Exchange's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on Archer Exchange (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (6 tx): ~$0.09, Time: 12 min.",
+        "Hold active Solana position for 45 days across multiple snapshots. Opp. cost (4.5% APR): $0.55.",
+        "Track official Archer Exchange points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.150."
+      ],
+      "rank": 33
+    },
+    {
+      "slug": "true-dex",
+      "name": "TRUE DEX",
+      "category": "Derivatives",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 601484,
+      "solana_tvl_usd": 601484,
+      "change_7d": -16.06,
+      "listed_at": "2026-09-07",
+      "age_days": 86,
+      "url": "https://app.truefinance.ai/perps",
+      "implied_value_usd": 312901,
+      "implied_low_usd": 17479,
+      "implied_high_usd": 6178832,
+      "model_a_usd": 278480,
+      "model_b_usd": 605637,
+      "launch_odds_1y": 0.264,
+      "risk_flags": [
+        "TVL_OUTFLOW",
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "whales-market",
+          "name": "Whales Market",
+          "symbol": "WHALES",
+          "tvl_usd": 572767,
+          "mcap_usd": 236821,
+          "mcap_tvl_ratio": 0.413
+        },
+        {
+          "slug": "hawkfi",
+          "name": "HawkFi",
+          "symbol": "HAWK",
+          "tvl_usd": 565558,
+          "mcap_usd": 3259,
+          "mcap_tvl_ratio": 0.006
+        },
+        {
+          "slug": "sat-rush",
+          "name": "Sat Rush",
+          "symbol": "RUSH",
+          "tvl_usd": 782319,
+          "mcap_usd": 2273678,
+          "mcap_tvl_ratio": 2.906
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.2,
+        "net_ev_usd": -0.74,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC margin into TRUE DEX on Solana and run a delta-neutral hedged perp position. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Roll or rebalance your hedged margin position weekly on TRUE DEX to accumulate consistent taker/maker volume. Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official TRUE DEX points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 34
+    },
+    {
+      "slug": "rise.rich",
+      "name": "Rise.rich",
+      "category": "Launchpad",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 574453,
+      "solana_tvl_usd": 574453,
+      "change_7d": 1.42,
+      "listed_at": "2026-05-08",
+      "age_days": 208,
+      "url": null,
+      "implied_value_usd": 287845,
+      "implied_low_usd": 16079,
+      "implied_high_usd": 5684057,
+      "model_a_usd": 270336,
+      "model_b_usd": 410773,
+      "launch_odds_1y": 0.322,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "whales-market",
+          "name": "Whales Market",
+          "symbol": "WHALES",
+          "tvl_usd": 572767,
+          "mcap_usd": 236821,
+          "mcap_tvl_ratio": 0.413
+        },
+        {
+          "slug": "hawkfi",
+          "name": "HawkFi",
+          "symbol": "HAWK",
+          "tvl_usd": 565558,
+          "mcap_usd": 3259,
+          "mcap_tvl_ratio": 0.006
+        },
+        {
+          "slug": "sat-rush",
+          "name": "Sat Rush",
+          "symbol": "RUSH",
+          "tvl_usd": 782319,
+          "mcap_usd": 2273678,
+          "mcap_tvl_ratio": 2.906
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 45,
+        "active_mins": 32,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.15,
+        "opp_cost_usd": 0.55,
+        "total_cost_usd": 0.7,
+        "gross_ev_usd": 0.22,
+        "net_ev_usd": -0.48,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC or SOL into Rise.rich's core Solana vault using Phantom or Solflare. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Execute one weekly rebalance, swap, or claim transaction on Rise.rich to maintain epoch streaks. Total weekly gas (6 tx): ~$0.09, Time: 12 min.",
+        "Hold active Solana position for 45 days across multiple snapshots. Opp. cost (4.5% APR): $0.55.",
+        "Track official Rise.rich points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.150."
+      ],
+      "rank": 35
+    },
+    {
+      "slug": "tramplin.io",
+      "name": "tramplin.io",
+      "category": "Staking Pool",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 508193,
+      "solana_tvl_usd": 508193,
+      "change_7d": -0.97,
+      "listed_at": "2026-02-17",
+      "age_days": 288,
+      "url": "https://tramplin.io/",
+      "implied_value_usd": 261201,
+      "implied_low_usd": 14591,
+      "implied_high_usd": 5157924,
+      "model_a_usd": 249775,
+      "model_b_usd": 336558,
+      "launch_odds_1y": 0.316,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "hawkfi",
+          "name": "HawkFi",
+          "symbol": "HAWK",
+          "tvl_usd": 565558,
+          "mcap_usd": 3259,
+          "mcap_tvl_ratio": 0.006
+        },
+        {
+          "slug": "whales-market",
+          "name": "Whales Market",
+          "symbol": "WHALES",
+          "tvl_usd": 572767,
+          "mcap_usd": 236821,
+          "mcap_tvl_ratio": 0.413
+        },
+        {
+          "slug": "prdt",
+          "name": "PRDT",
+          "symbol": "PRDT",
+          "tvl_usd": 344281,
+          "mcap_usd": 2385936,
+          "mcap_tvl_ratio": 6.93
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 45,
+        "active_mins": 32,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.15,
+        "opp_cost_usd": 0.55,
+        "total_cost_usd": 0.7,
+        "gross_ev_usd": 0.2,
+        "net_ev_usd": -0.5,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC or SOL into tramplin.io's core Solana vault using Phantom or Solflare. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Execute one weekly rebalance, swap, or claim transaction on tramplin.io to maintain epoch streaks. Total weekly gas (6 tx): ~$0.09, Time: 12 min.",
+        "Hold active Solana position for 45 days across multiple snapshots. Opp. cost (4.5% APR): $0.55.",
+        "Track official tramplin.io points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.150."
+      ],
+      "rank": 36
+    },
+    {
+      "slug": "diversifi",
+      "name": "DiversiFi",
+      "category": "Indexes",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 446325,
+      "solana_tvl_usd": 446325,
+      "change_7d": -37.21,
+      "listed_at": "2026-07-23",
+      "age_days": 132,
+      "url": "https://diversifi.trade/",
+      "implied_value_usd": 252926,
+      "implied_low_usd": 14128,
+      "implied_high_usd": 4994507,
+      "model_a_usd": 229698,
+      "model_b_usd": 436571,
+      "launch_odds_1y": 0.286,
+      "risk_flags": [
+        "TVL_OUTFLOW",
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "hawkfi",
+          "name": "HawkFi",
+          "symbol": "HAWK",
+          "tvl_usd": 565558,
+          "mcap_usd": 3259,
+          "mcap_tvl_ratio": 0.006
+        },
+        {
+          "slug": "whales-market",
+          "name": "Whales Market",
+          "symbol": "WHALES",
+          "tvl_usd": 572767,
+          "mcap_usd": 236821,
+          "mcap_tvl_ratio": 0.413
+        },
+        {
+          "slug": "prdt",
+          "name": "PRDT",
+          "symbol": "PRDT",
+          "tvl_usd": 344281,
+          "mcap_usd": 2385936,
+          "mcap_tvl_ratio": 6.93
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.17,
+        "net_ev_usd": -0.77,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Provide $100 concentrated liquidity in DiversiFi's top SOL/USDC or stable pool on Solana. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Adjust LP range or harvest fees once weekly on DiversiFi (~$0.015 Solana gas) to qualify for volume points. Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official DiversiFi points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 37
+    },
+    {
+      "slug": "flipcash",
+      "name": "Flipcash",
+      "category": "Launchpad",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 372511,
+      "solana_tvl_usd": 372511,
+      "change_7d": -0.32,
+      "listed_at": "2026-10-01",
+      "age_days": 62,
+      "url": "https://flipcash.com/",
+      "implied_value_usd": 232947,
+      "implied_low_usd": 13012,
+      "implied_high_usd": 4599990,
+      "model_a_usd": 204400,
+      "model_b_usd": 488638,
+      "launch_odds_1y": 0.303,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "prdt",
+          "name": "PRDT",
+          "symbol": "PRDT",
+          "tvl_usd": 344281,
+          "mcap_usd": 2385936,
+          "mcap_tvl_ratio": 6.93
+        },
+        {
+          "slug": "nolus-protocol",
+          "name": "Nolus Protocol",
+          "symbol": "NLS",
+          "tvl_usd": 340926,
+          "mcap_usd": 2464648,
+          "mcap_tvl_ratio": 7.229
+        },
+        {
+          "slug": "loyal-earn",
+          "name": "Loyal Earn",
+          "symbol": "LOYAL",
+          "tvl_usd": 336553,
+          "mcap_usd": 333480,
+          "mcap_tvl_ratio": 0.991
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.17,
+        "net_ev_usd": -0.77,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC or SOL into Flipcash's core Solana vault using Phantom or Solflare. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Execute one weekly rebalance, swap, or claim transaction on Flipcash to maintain epoch streaks. Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official Flipcash points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 38
+    },
+    {
+      "slug": "allstake",
+      "name": "Allstake",
+      "category": "Restaking",
+      "chains": [
+        "Near",
+        "Ethereum",
+        "Solana"
+      ],
+      "solana_native": false,
+      "tvl_usd": 454676,
+      "solana_tvl_usd": 454676,
+      "change_7d": 7.5,
+      "listed_at": "2024-06-20",
+      "age_days": 895,
+      "url": "https://allstake.org/",
+      "implied_value_usd": 227498,
+      "implied_low_usd": 12708,
+      "implied_high_usd": 4492385,
+      "model_a_usd": 232463,
+      "model_b_usd": 201297,
+      "launch_odds_1y": 0.509,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "hawkfi",
+          "name": "HawkFi",
+          "symbol": "HAWK",
+          "tvl_usd": 565558,
+          "mcap_usd": 3259,
+          "mcap_tvl_ratio": 0.006
+        },
+        {
+          "slug": "whales-market",
+          "name": "Whales Market",
+          "symbol": "WHALES",
+          "tvl_usd": 572767,
+          "mcap_usd": 236821,
+          "mcap_tvl_ratio": 0.413
+        },
+        {
+          "slug": "prdt",
+          "name": "PRDT",
+          "symbol": "PRDT",
+          "tvl_usd": 344281,
+          "mcap_usd": 2385936,
+          "mcap_tvl_ratio": 6.93
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.28,
+        "net_ev_usd": -0.21,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC or SOL into Allstake's core Solana vault using Phantom or Solflare. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Execute one weekly rebalance, swap, or claim transaction on Allstake to maintain epoch streaks. Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Allstake points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 39
+    },
+    {
+      "slug": "armada",
+      "name": "Armada",
+      "category": "Liquidity Manager",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 462993,
+      "solana_tvl_usd": 462993,
+      "change_7d": 0.11,
+      "listed_at": "2023-09-26",
+      "age_days": 1163,
+      "url": null,
+      "implied_value_usd": 227162,
+      "implied_low_usd": 12689,
+      "implied_high_usd": 4485758,
+      "model_a_usd": 235199,
+      "model_b_usd": 186538,
+      "launch_odds_1y": 0.49,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "hawkfi",
+          "name": "HawkFi",
+          "symbol": "HAWK",
+          "tvl_usd": 565558,
+          "mcap_usd": 3259,
+          "mcap_tvl_ratio": 0.006
+        },
+        {
+          "slug": "whales-market",
+          "name": "Whales Market",
+          "symbol": "WHALES",
+          "tvl_usd": 572767,
+          "mcap_usd": 236821,
+          "mcap_tvl_ratio": 0.413
+        },
+        {
+          "slug": "prdt",
+          "name": "PRDT",
+          "symbol": "PRDT",
+          "tvl_usd": 344281,
+          "mcap_usd": 2385936,
+          "mcap_tvl_ratio": 6.93
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.27,
+        "net_ev_usd": -0.22,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC or SOL into Armada's core Solana vault using Phantom or Solflare. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Execute one weekly rebalance, swap, or claim transaction on Armada to maintain epoch streaks. Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Armada points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 40
+    },
+    {
+      "slug": "nysa",
+      "name": "Nysa",
+      "category": "Risk Curators",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 342693,
+      "solana_tvl_usd": 342693,
+      "change_7d": 68.88,
+      "listed_at": "2026-10-12",
+      "age_days": 51,
+      "url": "https://nysa.finance/",
+      "implied_value_usd": 219869,
+      "implied_low_usd": 12282,
+      "implied_high_usd": 4341735,
+      "model_a_usd": 193684,
+      "model_b_usd": 451053,
+      "launch_odds_1y": 0.424,
+      "risk_flags": [
+        "TVL_DOUBLE_COUNT",
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "prdt",
+          "name": "PRDT",
+          "symbol": "PRDT",
+          "tvl_usd": 344281,
+          "mcap_usd": 2385936,
+          "mcap_tvl_ratio": 6.93
+        },
+        {
+          "slug": "nolus-protocol",
+          "name": "Nolus Protocol",
+          "symbol": "NLS",
+          "tvl_usd": 340926,
+          "mcap_usd": 2464648,
+          "mcap_tvl_ratio": 7.229
+        },
+        {
+          "slug": "loyal-earn",
+          "name": "Loyal Earn",
+          "symbol": "LOYAL",
+          "tvl_usd": 336553,
+          "mcap_usd": 333480,
+          "mcap_tvl_ratio": 0.991
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.22,
+        "net_ev_usd": -0.72,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into Nysa's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Nysa Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official Nysa points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 41
+    },
+    {
+      "slug": "lavarage",
+      "name": "Lavarage",
+      "category": "Derivatives",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 358214,
+      "solana_tvl_usd": 358214,
+      "change_7d": 0.04,
+      "listed_at": "2024-11-19",
+      "age_days": 743,
+      "url": "https://lavarage.xyz",
+      "implied_value_usd": 197388,
+      "implied_low_usd": 11026,
+      "implied_high_usd": 3897805,
+      "model_a_usd": 199301,
+      "model_b_usd": 186886,
+      "launch_odds_1y": 0.49,
+      "risk_flags": [
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "prdt",
+          "name": "PRDT",
+          "symbol": "PRDT",
+          "tvl_usd": 344281,
+          "mcap_usd": 2385936,
+          "mcap_tvl_ratio": 6.93
+        },
+        {
+          "slug": "nolus-protocol",
+          "name": "Nolus Protocol",
+          "symbol": "NLS",
+          "tvl_usd": 340926,
+          "mcap_usd": 2464648,
+          "mcap_tvl_ratio": 7.229
+        },
+        {
+          "slug": "loyal-earn",
+          "name": "Loyal Earn",
+          "symbol": "LOYAL",
+          "tvl_usd": 336553,
+          "mcap_usd": 333480,
+          "mcap_tvl_ratio": 0.991
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.23,
+        "net_ev_usd": -0.26,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Deposit $100 USDC margin into Lavarage on Solana and run a delta-neutral hedged perp position. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Roll or rebalance your hedged margin position weekly on Lavarage to accumulate consistent taker/maker volume. Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official Lavarage points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 42
+    },
+    {
+      "slug": "aggrelend",
+      "name": "AggreLend",
+      "category": "Yield Aggregator",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 341650,
+      "solana_tvl_usd": 341650,
+      "change_7d": -0.38,
+      "listed_at": "2025-08-30",
+      "age_days": 459,
+      "url": null,
+      "implied_value_usd": 196755,
+      "implied_low_usd": 10991,
+      "implied_high_usd": 3885314,
+      "model_a_usd": 193303,
+      "model_b_usd": 217515,
+      "launch_odds_1y": 0.334,
+      "risk_flags": [
+        "TVL_DOUBLE_COUNT",
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "nolus-protocol",
+          "name": "Nolus Protocol",
+          "symbol": "NLS",
+          "tvl_usd": 340926,
+          "mcap_usd": 2464648,
+          "mcap_tvl_ratio": 7.229
+        },
+        {
+          "slug": "prdt",
+          "name": "PRDT",
+          "symbol": "PRDT",
+          "tvl_usd": 344281,
+          "mcap_usd": 2385936,
+          "mcap_tvl_ratio": 6.93
+        },
+        {
+          "slug": "loyal-earn",
+          "name": "Loyal Earn",
+          "symbol": "LOYAL",
+          "tvl_usd": 336553,
+          "mcap_usd": 333480,
+          "mcap_tvl_ratio": 0.991
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 30,
+        "active_mins": 28,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.12,
+        "opp_cost_usd": 0.37,
+        "total_cost_usd": 0.49,
+        "gross_ev_usd": 0.16,
+        "net_ev_usd": -0.33,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into AggreLend's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top AggreLend Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (4 tx): ~$0.06, Time: 8 min.",
+        "Hold active Solana position for 30 days across multiple snapshots. Opp. cost (4.5% APR): $0.37.",
+        "Track official AggreLend points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.120."
+      ],
+      "rank": 43
+    },
+    {
+      "slug": "kestrel",
+      "name": "Kestrel",
+      "category": "Onchain Capital Allocator",
+      "chains": [
+        "Solana"
+      ],
+      "solana_native": true,
+      "tvl_usd": 279694,
+      "solana_tvl_usd": 279694,
+      "change_7d": -3.54,
+      "listed_at": "2026-08-14",
+      "age_days": 111,
+      "url": "https://kestrel.finance",
+      "implied_value_usd": 187452,
+      "implied_low_usd": 10471,
+      "implied_high_usd": 3701605,
+      "model_a_usd": 169882,
+      "model_b_usd": 327411,
+      "launch_odds_1y": 0.357,
+      "risk_flags": [
+        "TVL_DOUBLE_COUNT",
+        "SMALL_CAP"
+      ],
+      "comparables": [
+        {
+          "slug": "omnipair",
+          "name": "Omnipair",
+          "symbol": "OMFG",
+          "tvl_usd": 336285,
+          "mcap_usd": 1493198,
+          "mcap_tvl_ratio": 4.44
+        },
+        {
+          "slug": "loyal-earn",
+          "name": "Loyal Earn",
+          "symbol": "LOYAL",
+          "tvl_usd": 336553,
+          "mcap_usd": 333480,
+          "mcap_tvl_ratio": 0.991
+        },
+        {
+          "slug": "nolus-protocol",
+          "name": "Nolus Protocol",
+          "symbol": "NLS",
+          "tvl_usd": 340926,
+          "mcap_usd": 2464648,
+          "mcap_tvl_ratio": 7.229
+        }
+      ],
+      "ev": {
+        "capital_usd": 100,
+        "hold_days": 60,
+        "active_mins": 38,
+        "gas_tx_usd": 0.015,
+        "gas_total_usd": 0.195,
+        "opp_cost_usd": 0.74,
+        "total_cost_usd": 0.94,
+        "gross_ev_usd": 0.16,
+        "net_ev_usd": -0.78,
+        "pool_alloc_pct": 8,
+        "user_tvl_share_pct": 0.003
+      },
+      "farm_steps": [
+        "Fund a dedicated Solana wallet (Phantom/Solflare) with $100 USDC + 0.05 SOL for rent & priority fees. Gas: ~$0.02, Time: 5 min.",
+        "Allocate $100 USDC into Kestrel's highest-liquidity Solana strategy vault. Gas: ~$0.015, Capital: $100, Time: 8 min.",
+        "Verify underlying vault APY and rotate across top Kestrel Solana vaults bi-weekly (~$0.015 gas). Total weekly gas (9 tx): ~$0.135, Time: 18 min.",
+        "Hold active Solana position for 60 days across multiple snapshots. Opp. cost (4.5% APR): $0.74.",
+        "Track official Kestrel points/eligibility dashboard before unwinding to SPL USDC. Exit gas: ~$0.015, Total gas: $0.195."
+      ],
+      "rank": 44
+    }
+  ],
+  "live": [
+    {
+      "slug": "lido",
+      "name": "Lido",
+      "symbol": "LDO",
+      "category": "Liquid Staking",
+      "solana_native": false,
+      "tvl_usd": 16051632286,
+      "solana_tvl_usd": 3659283,
+      "mcap_usd": 194633547,
+      "change_7d": -2.82,
+      "age_days": null
+    },
+    {
+      "slug": "thorchain-dex",
+      "name": "THORChain DEX",
+      "symbol": "RUNE",
+      "category": "Dexs",
+      "solana_native": false,
+      "tvl_usd": 55560819,
+      "solana_tvl_usd": 48502,
+      "mcap_usd": 186325475,
+      "change_7d": 1.43,
+      "age_days": null
+    },
+    {
+      "slug": "portal",
+      "name": "Portal",
+      "symbol": "W",
+      "category": "Bridge",
+      "solana_native": false,
+      "tvl_usd": 1182344499,
+      "solana_tvl_usd": 37992897,
+      "mcap_usd": 62079328,
+      "change_7d": 4.11,
+      "age_days": 1725
+    },
+    {
+      "slug": "renzo",
+      "name": "Renzo",
+      "symbol": "REZ",
+      "category": "Liquid Restaking",
+      "solana_native": false,
+      "tvl_usd": 74337916,
+      "solana_tvl_usd": 2484747,
+      "mcap_usd": 26807409,
+      "change_7d": -2.25,
+      "age_days": 1079
+    },
+    {
+      "slug": "solstice",
+      "name": "Solstice",
+      "symbol": "SLX",
+      "category": "Basis Trading",
+      "solana_native": true,
+      "tvl_usd": 187467767,
+      "solana_tvl_usd": 187467767,
+      "mcap_usd": 15750920,
+      "change_7d": -6.76,
+      "age_days": 428
+    },
+    {
+      "slug": "huma",
+      "name": "Huma",
+      "symbol": "HUMA",
+      "category": "RWA",
+      "solana_native": false,
+      "tvl_usd": 406624490,
+      "solana_tvl_usd": 286485176,
+      "mcap_usd": 11050820,
+      "change_7d": 17.27,
+      "age_days": 190
+    },
+    {
+      "slug": "kaio",
+      "name": "KAIO",
+      "symbol": "KAIO",
+      "category": "RWA",
+      "solana_native": false,
+      "tvl_usd": 34656779,
+      "solana_tvl_usd": 774500,
+      "mcap_usd": 10887633,
+      "change_7d": 0,
+      "age_days": 672
+    },
+    {
+      "slug": "mansory",
+      "name": "Mansory",
+      "symbol": "MNSRY",
+      "category": "RWA",
+      "solana_native": false,
+      "tvl_usd": 5317051,
+      "solana_tvl_usd": 2282575,
+      "mcap_usd": 5317798,
+      "change_7d": 0.17,
+      "age_days": 450
+    },
+    {
+      "slug": "solomon-usdv",
+      "name": "Solomon USDv",
+      "symbol": "SOLO",
+      "category": "Basis Trading",
+      "solana_native": true,
+      "tvl_usd": 9020585,
+      "solana_tvl_usd": 9020585,
+      "mcap_usd": 5064583,
+      "change_7d": 3,
+      "age_days": 589
+    },
+    {
+      "slug": "nolus-protocol",
+      "name": "Nolus Protocol",
+      "symbol": "NLS",
+      "category": "Lending",
+      "solana_native": false,
+      "tvl_usd": 340926,
+      "solana_tvl_usd": 134888,
+      "mcap_usd": 2464648,
+      "change_7d": -8.5,
+      "age_days": 1140
+    },
+    {
+      "slug": "prdt",
+      "name": "PRDT",
+      "symbol": "PRDT",
+      "category": "Prediction Market",
+      "solana_native": false,
+      "tvl_usd": 344281,
+      "solana_tvl_usd": 9631,
+      "mcap_usd": 2385936,
+      "change_7d": -2.82,
+      "age_days": 1504
+    },
+    {
+      "slug": "sat-rush",
+      "name": "Sat Rush",
+      "symbol": "RUSH",
+      "category": "Gamified Mining",
+      "solana_native": true,
+      "tvl_usd": 782319,
+      "solana_tvl_usd": 782319,
+      "mcap_usd": 2273678,
+      "change_7d": -0.62,
+      "age_days": 103
+    },
+    {
+      "slug": "omnipair",
+      "name": "Omnipair",
+      "symbol": "OMFG",
+      "category": "Lending",
+      "solana_native": true,
+      "tvl_usd": 336285,
+      "solana_tvl_usd": 336285,
+      "mcap_usd": 1493198,
+      "change_7d": -6.9,
+      "age_days": 253
+    },
+    {
+      "slug": "streamflow",
+      "name": "Streamflow",
+      "symbol": "STREAM",
+      "category": "Payments",
+      "solana_native": false,
+      "tvl_usd": 9149465,
+      "solana_tvl_usd": 9149462,
+      "mcap_usd": 1408634,
+      "change_7d": 7.73,
+      "age_days": 1373
+    },
+    {
+      "slug": "serum",
+      "name": "Serum",
+      "symbol": "SRM",
+      "category": "Dexs",
+      "solana_native": true,
+      "tvl_usd": 14319806,
+      "solana_tvl_usd": 14319806,
+      "mcap_usd": 1177911,
+      "change_7d": -0.26,
+      "age_days": null
+    },
+    {
+      "slug": "reservoir-protocol",
+      "name": "Reservoir Protocol",
+      "symbol": "DAM",
+      "category": "CDP",
+      "solana_native": false,
+      "tvl_usd": 93450856,
+      "solana_tvl_usd": 93450856,
+      "mcap_usd": 575958,
+      "change_7d": 0.2,
+      "age_days": 751
+    },
+    {
+      "slug": "loyal-earn",
+      "name": "Loyal Earn",
+      "symbol": "LOYAL",
+      "category": "Yield Aggregator",
+      "solana_native": true,
+      "tvl_usd": 336553,
+      "solana_tvl_usd": 336553,
+      "mcap_usd": 333480,
+      "change_7d": -5.2,
+      "age_days": 104
+    },
+    {
+      "slug": "whales-market",
+      "name": "Whales Market",
+      "symbol": "WHALES",
+      "category": "OTC Marketplace",
+      "solana_native": false,
+      "tvl_usd": 572767,
+      "solana_tvl_usd": 202529,
+      "mcap_usd": 236821,
+      "change_7d": -0.28,
+      "age_days": 932
+    },
+    {
+      "slug": "stafi",
+      "name": "Stafi",
+      "symbol": "FIS",
+      "category": "Liquid Staking",
+      "solana_native": false,
+      "tvl_usd": 3162106,
+      "solana_tvl_usd": 61430,
+      "mcap_usd": 213340,
+      "change_7d": -2.3,
+      "age_days": null
+    },
+    {
+      "slug": "kyros",
+      "name": "Kyros",
+      "symbol": "KYROS",
+      "category": "Liquid Restaking",
+      "solana_native": true,
+      "tvl_usd": 9940579,
+      "solana_tvl_usd": 9940579,
+      "mcap_usd": 169219,
+      "change_7d": 3.55,
+      "age_days": 764
+    },
+    {
+      "slug": "nx-finance",
+      "name": "NX Finance",
+      "symbol": "NX",
+      "category": "Yield Aggregator",
+      "solana_native": true,
+      "tvl_usd": 1915343,
+      "solana_tvl_usd": 1915343,
+      "mcap_usd": 154845,
+      "change_7d": -0.07,
+      "age_days": 919
+    },
+    {
+      "slug": "hubble",
+      "name": "Hubble",
+      "symbol": "HBB",
+      "category": "CDP",
+      "solana_native": true,
+      "tvl_usd": 1356423,
+      "solana_tvl_usd": 1356423,
+      "mcap_usd": 93955,
+      "change_7d": -0.1,
+      "age_days": 1763
+    },
+    {
+      "slug": "saber",
+      "name": "Saber",
+      "symbol": "SBR",
+      "category": "Dexs",
+      "solana_native": true,
+      "tvl_usd": 4021176,
+      "solana_tvl_usd": 4021176,
+      "mcap_usd": 91185,
+      "change_7d": -0.35,
+      "age_days": null
+    },
+    {
+      "slug": "fragmetric",
+      "name": "Fragmetric",
+      "symbol": "FRAG",
+      "category": "Liquid Restaking",
+      "solana_native": true,
+      "tvl_usd": 1247910,
+      "solana_tvl_usd": 1247910,
+      "mcap_usd": 65058,
+      "change_7d": -6.73,
+      "age_days": 766
+    },
+    {
+      "slug": "hawkfi",
+      "name": "HawkFi",
+      "symbol": "HAWK",
+      "category": "Liquidity Manager",
+      "solana_native": true,
+      "tvl_usd": 565558,
+      "solana_tvl_usd": 565558,
+      "mcap_usd": 3259,
+      "change_7d": null,
+      "age_days": 1394
+    }
+  ]
+}

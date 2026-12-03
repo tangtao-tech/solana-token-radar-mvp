@@ -1,0 +1,16 @@
+{
+  "name": "solana-token-radar-mvp",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Live Solana Token Launch & Airdrop Radar MVP with out-of-sample valuation, 90% CI, Net EV farming plans, and read-only Solana wallet capital-tier matching.",
+  "scripts": {
+    "fetch": "node scripts/fetch-solana-snapshot.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}
